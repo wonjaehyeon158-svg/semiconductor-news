@@ -253,6 +253,27 @@ details.answer p{padding-bottom:14px}
   padding:8px 16px;border-radius:999px;background:var(--accent);color:var(--accent-ink);
   font-size:14.5px;font-weight:800;text-decoration:none}
 .mer-origin svg{width:16px;height:16px;flex:none}
+
+/* 오늘/어제 뉴스 탭 */
+.day-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--surface-soft);
+  border-radius:999px;padding:6px;margin-top:18px}
+.day-tab{display:flex;flex-direction:column;align-items:center;gap:1px;min-height:56px;
+  border-radius:999px;padding:9px 10px;color:var(--dim);font-weight:900;font-size:16.5px;line-height:1.3}
+.day-tab small{font-size:12.5px;font-weight:800;opacity:.85}
+.day-tab.sel{background:var(--accent);color:var(--accent-ink);box-shadow:var(--shadow)}
+.yday-article{margin-top:18px}
+.yday-article h2{font-size:24px;line-height:1.4}
+.yday-body{margin-top:8px}
+.yday-body p{font-size:17.5px;line-height:1.85;margin:18px 0 0}
+.yday-sources{margin-top:30px}
+.yday-sources h3{font-size:18px;margin:0}
+.yday-item{padding:16px 0;border-top:1px solid var(--border)}
+.yday-item:first-of-type{margin-top:12px}
+.yday-item-title{font-size:16.5px;font-weight:800;line-height:1.5;margin:7px 0 0}
+.yday-actions{display:flex;gap:8px;margin-top:12px}
+.yday-actions>*{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;
+  border-radius:999px;font-weight:900;font-size:15px;text-decoration:none}
+.yday-actions svg{width:16px;height:16px;flex:none}
 </style>
 </head>
 <body>
@@ -280,6 +301,25 @@ var MER_POSTS=[
    summary:"2026년 12월 7일 테슬라와 스페이스X가 기업가치 합의 실패로 합병 협상을 종료했다. 협상 중 테슬라 주가 상승으로 교환비율이 테슬라 1주 대 스페이스X 2.53주에서 3.06주로 올라 주주 희석 부담이 커졌고, 스페이스X의 방위 사업 스타실드와 테슬라의 중국 상하이 공장이 겹치는 국가안보 문제도 걸림돌이 됐다.",
    licenseNote:"저작자 명시 필수, 영리적 사용 불가, 내용 변경 불가"}
 ];
+
+/* 어제 뉴스 요약: 날짜(YYYY-MM-DD)를 키로, 그날 브리핑 전체(1차+오후 업데이트)를
+   기사별 나열이 아니라 인과로 엮은 하나의 글로 둔다.
+   매일 브리핑 데이터(DATA.date)가 새 날짜로 교체되면 어제 날짜도 하루씩 밀린다.
+   손으로 쓴 요약이 있는 날짜는 그 글을 쓰고, 없는 날짜는 그날 브리핑 전체를
+   주제별 인과 흐름으로 자동 생성해 보여주므로 자정이 지나도 어제 글이 함께 바뀐다. */
+var YESTERDAY_SUMMARIES={
+ "2026-12-07":{
+  title:"수요는 폭증하는데 가격은 갈라졌다, 어제 반도체를 관통한 하나의 흐름",
+  paragraphs:[
+   "어제 뉴스의 출발점은 AI(인공지능) 데이터센터 수요가 메모리 공급을 앞질렀다는 사실이다. 일부 메모리 가격은 1년 새 열 배로 뛰었고, SK하이닉스는 2029년까지 D램과 HBM(고대역폭메모리) 물량을 완판한 것으로 전해졌으며, 애플과 아마존 같은 고객사는 전자제품 가격을 올려 부담이 소비자까지 번지고 있다. 그런데 같은 날 나온 가격 지표는 이 뜨거운 흐름이 한 방향으로만 가지 않는다고 말한다. 11월 PC용 DDR4 고정거래가격은 전월보다 1.8% 오르는 데 그쳐 상승세가 둔화했고, 낸드는 8.0% 내리며 23개월 만에 하락으로 돌아섰다. 오후 업데이트에서 삼성전자가 4분기 D램 가격을 전 분기보다 20% 안팎 올렸고 그 인상 폭이 HBM과 서버용 D램에서 특히 컸다는 소식까지 겹치면 그림은 더 분명해진다. 메모리가 식은 것이 아니라, AI용 첨단 메모리와 범용 메모리의 가격이 서로 다른 길로 갈라지기 시작한 것이다.",
+   "가격을 끌어올린 수요 쪽에서는 투자 규모 자체가 뉴스가 됐다. 내년 빅테크의 AI 인프라 투자는 1,900조 원 선에 근접할 것으로 전망되지만, 월가는 2028년부터 그 증가세가 둔화할 것으로 본다. 그래서 지금이 한국 메모리가 초격차를 굳힐 골든타임이라는 해석이 붙는다. 이 돈은 메모리 구매에서 멈추지 않는다. GS그룹은 강원 동해시에 15조 원을 투입해 1,200메가와트 규모 AI 데이터센터를 짓고 앤트로픽을 핵심 임차인으로 들이는 협의를 계약 직전 단계까지 진전시켰고, SK그룹은 HBM 증설과 데이터센터 구축을 동시에 추진하고 있다. 수요가 칩에서 인프라 전체로 넓어지는 만큼, 빅테크 투자가 꺾이는 순간 메모리와 데이터센터가 함께 흔들릴 수 있다는 부담도 같은 속도로 커진다.",
+   "공급 쪽 기업들은 이 수요를 잡기 위해 경쟁의 축을 옮기고 있다. 삼성전자와 SK하이닉스는 HBM4와 차세대 제품 공급을 늘리는 데서 그치지 않고, 조직개편을 통해 빅테크의 자체 AI 반도체 개발 단계부터 메모리를 함께 설계하는 역량을 강화하기로 했다. 구글과 아마존 등 빅테크의 자체 ASIC(주문형 반도체) 출하량이 내년 85% 늘어날 것으로 예상되기 때문이다. 오후 뉴스는 그 이유를 한 번 더 보여준다. 엔비디아는 SK하이닉스와 TSMC 매출의 각각 약 20%를 차지하는 최대 고객이고, SK하이닉스 HBM 매출에서 차지하는 비중은 최대 70%로 추정돼, 고객 한 곳의 변화가 곧 공급업체의 리스크가 된다. 그런데 고부가 시장으로 피한다고 안전해지는 것도 아니다. 중국 창신메모리는 범용 D램으로 급성장하는 동시에 HBM3E 양산 초기 수율이 예상치를 웃도는 약 40%에 이른 것으로 전해졌고, 삼성전자는 메모리 보드 가격을 약 15% 더 내야 하는 원가 부담까지 안고 있다. 즉 한국 기업의 과제는 수요를 받는 일이 아니라, 고객을 넓히고 공동 설계를 선점하면서 중국의 추격과 원가 상승을 함께 버티는 일이 됐다.",
+   "기술 경쟁의 무대도 웨이퍼 위에서만 벌어지지 않는다. TSMC는 2028년 양산을 목표로 하는 1.4나노 공정 A14의 고객사 설계 지원을 먼저 갖춰, 양산 전에 차세대 AI 반도체 수주를 선점하려 한다. 반면 삼성 파운드리는 성숙 공정에서 흑자를 내고도 엑시노스 물량과 선단 공정의 손실, 테일러 공장의 감가상각 부담 때문에 내년에도 적자가 이어질 수 있다는 전망이 나왔다. 수주를 늘리는 것만으로는 이익이 되지 않고 수율과 출하 물량이 비용을 흡수해야 한다는 뜻이다. 같은 이유로 GPU(그래픽처리장치)와 HBM을 하나로 묶는 CoWoS 같은 2.5D 패키징이 병목 해소의 열쇠로 떠올랐고, 삼성과 SK하이닉스는 일본 연구 거점을 통해 적층과 열관리, 소재·장비 협력을 넓히고 있다. KAIST가 레이저로 뉴런과 시냅스 기능을 한 소자에 구현한 이중 모드 멤리스터 연구까지 보면, 어제의 기술 뉴스는 더 작게 만드는 경쟁에서 더 잘 연결하고, 더 적게 움직이고, 더 효율적으로 계산하는 경쟁으로 무게중심이 이동하고 있음을 보여준다. 다만 멤리스터 성과는 아직 시뮬레이션 단계라는 점은 구분해야 한다.",
+   "이 모든 움직임은 공장 투자와 생태계로 이어진다. SK하이닉스 용인, 삼성전자 평택, 마이크론, 테라팹 등 초대형 팹 네 곳의 투자가 동시에 진행되면서 장비 발주와 반입 일정이 구체화됐고, 국내 소재·부품·장비 업체의 내년 실적 전망도 밝아졌다. 지난달 반도체 수출이 629억8000만달러로 월간 역대 최대를 기록한 것도 고부가 메모리 호황의 결과다. 그러나 오후에 나온 중소기업 지표는 이 호황이 산업 전체에 고르게 번지지 않았음을 보여준다. 중소기업 업황 지수는 대·중견기업보다 낮았고 설계 분야는 더 부진했으며, 응답 기업의 35.4%는 중국의 기술 추격과 저가 공세를 가장 큰 위협으로 꼽았다. 대기업 메모리의 초호황과 설계·소부장 생태계의 체감 온도가 갈라지는 구조가 어제 하루에도 그대로 드러난 셈이다.",
+   "마지막으로 정책 변수가 이 흐름 전체를 흔들 수 있는 위치에 서 있다. 미국은 ASML의 EUV(극자외선) 장비에 이어 DUV(심자외선) 장비와 유지·보수 서비스까지 대중국 통제를 넓히려 하고, 네덜란드는 자국 기업의 경쟁력이 훼손된다며 반발하고 있다. 한국을 향해서는 반도체 클러스터 조성과 정책금융 같은 산업정책 자체를 과잉생산의 근거로 거론하며 최대 15%의 추가 관세를 제안했고, 이행이 불만족스러우면 25%까지 올릴 수 있다는 단서를 붙였다. 한국 기업 두 곳이 세계 D램 시장의 70% 이상을 차지하는 만큼, 이 압박은 단순한 통상 뉴스가 아니라 메모리 공급 구조 전체를 건드리는 변수다. 결국 어제는 AI 수요 폭증이 가격과 투자와 기술 경쟁을 한꺼번에 끌어올린 날이면서, 품목별 가격 양극화, 중국의 추격, 고객 집중, 생태계의 온도 차, 수출통제와 관세라는 다섯 가지 균열이 동시에 커진 날이었다. 앞으로 봐야 할 것은 수요가 얼마나 큰지가 아니라, 첨단 메모리 공급과 공동 설계, 패키징과 수율에서 누가 그 수요를 이익으로 바꿔내느냐다."
+  ]
+ }
+};
 
 /* 용어 → 개념 (깊게 읽기 본문 밑줄용) */
 var ALIASES=[
@@ -367,7 +407,7 @@ var store={
   set:function(k,v){try{localStorage.setItem("semi-"+k,JSON.stringify(v));}catch(e){this.mem=this.mem||{};this.mem[k]=v;}}
 };
 var state={
-  tab:"deep", deepId:null, detailId:null, deepFilter:"all", briefingCat:"전체",
+  tab:"deep", deepId:null, detailId:null, deepDay:"today", deepFilter:"all", briefingCat:"전체",
   bookmarks:store.get("bookmarks",[]), learned:store.get("learned",[]),
   sheet:null, cat:"전체", level:"전체", conceptQ:"",
   archiveQ:"", archiveCompany:"전체", archiveDate:DATA.date, archiveMonth:DATA.date.slice(0,7),
@@ -431,6 +471,86 @@ function openAction(n){return isDeep(n)?"open-deep":"open-news";}
 function isAfternoon(n){return n.edition==="afternoon";}
 function afternoonBadge(n){return isAfternoon(n)?'<span class="badge afternoon">오후 업데이트 · 2차</span>':"";}
 function todayNews(){return NEWS.filter(function(n){return n.kind!=="heisenberg"&&n.date===DATA.date;});}
+function shiftDate(ds,delta){var p=ds.split("-").map(Number);
+  var d=new Date(Date.UTC(p[0],p[1]-1,p[2]+delta));
+  return d.getUTCFullYear()+"-"+String(d.getUTCMonth()+1).padStart(2,"0")+"-"+String(d.getUTCDate()).padStart(2,"0");}
+function yesterdayDate(){return shiftDate(DATA.date,-1);}
+function newsOn(ds){return NEWS.filter(function(n){return n.kind!=="heisenberg"&&n.date===ds;});}
+function dayTabs(){
+  var y=yesterdayDate();
+  return '<div class="day-tabs" role="tablist" aria-label="오늘 뉴스와 어제 뉴스">'
+    +'<button type="button" role="tab" class="day-tab'+(state.deepDay==="today"?" sel":"")+'" data-action="deep-day" data-id="today" aria-selected="'+(state.deepDay==="today")+'">오늘 뉴스<small>'+fmtDate(DATA.date)+'</small></button>'
+    +'<button type="button" role="tab" class="day-tab'+(state.deepDay==="yesterday"?" sel":"")+'" data-action="deep-day" data-id="yesterday" aria-selected="'+(state.deepDay==="yesterday")+'">어제 뉴스<small>'+fmtDate(y)+'</small></button>'
+    +"</div>";
+}
+function yesterdayFallback(list,morning,afternoon){
+  /* 손으로 쓴 요약이 없는 날짜용 자동 생성:
+     그날 브리핑 전체를 주제 축으로 묶어, 각 뉴스의 핵심 사실과
+     "왜 중요한가"를 인과 접속으로 이어 하나의 이야기로 만든다. */
+  function facts(items){
+    return items.map(function(n){
+      var f=(n.summary&&n.summary[0])||n.title;
+      var w=(n.why||"").split(". ").filter(Boolean);
+      return f.replace(/\.$/,"")+"는 점이 핵심이다. "+(w.length?w.join(". "):"");
+    }).join(" ");
+  }
+  function bucket(cats){return list.filter(function(n){return cats.indexOf(n.category)>=0;});}
+  var core=list.filter(function(n){return n.isCore;});
+  var paras=[];
+  paras.push(fmtDate(yesterdayDate())+" 브리핑은 1차 "+morning.length+"건"
+    +(afternoon.length?"에 오후 업데이트 "+afternoon.length+"건이 더해져 총 "+list.length+"건":" 총 "+list.length+"건")
+    +"으로 이뤄졌다. 이날 흐름의 중심에는 "
+    +(core.length?core.map(function(n){return "‘"+n.title+"’";}).join(", "):"‘"+list[0].title+"’")
+    +" 같은 소식이 있었고, 나머지 뉴스들은 이 중심 흐름이 가격과 투자, 기술 경쟁과 정책으로 어떻게 번지는지를 보여준다.");
+  var mem=bucket(["메모리"]);
+  if(mem.length) paras.push("먼저 메모리 쪽에서는 수요와 공급의 균형이 가격으로 드러났다. "+facts(mem)
+    +" 결국 같은 메모리라도 품목과 용도에 따라 흐름이 갈릴 수 있어, 가격 방향만으로 시장 전체를 판단하면 안 되는 국면이다.");
+  var biz=bucket(["기업","파운드리","공정"]);
+  if(biz.length) paras.push("기업과 공정 쪽에서는 이 수요를 누가 어떤 방식으로 가져갈지가 경쟁의 축이 됐다. "+facts(biz)
+    +" 수요가 커질수록 양산 능력만이 아니라 고객과의 연결, 수율, 일정이 함께 실적을 가르는 구조다.");
+  var pkg=bucket(["패키징","장비·소재"]);
+  if(pkg.length) paras.push("그 경쟁은 칩 자체를 넘어 연결과 생산 기반으로도 번졌다. "+facts(pkg)
+    +" 첨단 칩의 성능이 패키징과 장비·소재 공급에 달려 있는 만큼, 후공정과 소부장의 움직임이 곧 전체 공급망의 속도를 정한다.");
+  var pol=bucket(["시장·정책"]);
+  if(pol.length) paras.push("시장과 정책 변수는 이 흐름 전체를 흔들 수 있는 위치에 있다. "+facts(pol)
+    +" 기술과 수요만으로 설명되지 않는 변수가 커질수록, 기업 전략과 산업정책을 함께 읽어야 하는 이유가 여기에 있다.");
+  var rest=list.filter(function(n){return ["메모리","기업","파운드리","공정","패키징","장비·소재","시장·정책"].indexOf(n.category)<0;});
+  if(rest.length) paras.push("그 밖의 소식도 같은 흐름의 다른 단면을 보여준다. "+facts(rest));
+  var comments=core.map(function(n){return n.deepComment;}).filter(Boolean);
+  paras.push("정리하면 이날 뉴스는 하나의 사건이 아니라, 수요가 가격을 움직이고 가격이 투자와 기술 경쟁을 부르며, 그 경쟁이 다시 정책 변수와 맞물리는 연쇄로 읽어야 한다."
+    +(comments.length?" "+comments.join(" "):""));
+  return {title:fmtDate(yesterdayDate())+" 브리핑을 하나의 흐름으로",paragraphs:paras};
+}
+function yesterdaySection(){
+  var ds=yesterdayDate(), list=newsOn(ds);
+  var morning=list.filter(function(n){return !isAfternoon(n);});
+  var afternoon=list.filter(isAfternoon);
+  var h='<h1>깊게 읽기</h1>'+dayTabs();
+  if(!list.length){
+    return h+'<div class="card empty" style="margin-top:18px">어제 뉴스가 없습니다</div>';
+  }
+  var sum=YESTERDAY_SUMMARIES[ds]||yesterdayFallback(list,morning,afternoon);
+  var seen={};
+  h+='<article class="article yday-article"><p class="eyebrow">'+fmtDate(ds)+' · 어제 브리핑 전체</p>'
+    +"<h2>"+esc(sum.title)+"</h2>"
+    +'<p class="meta" style="margin-top:10px">1차 '+morning.length+"건"
+    +(afternoon.length?" · 오후 업데이트 "+afternoon.length+"건":"")+" · 총 "+list.length+"건을 하나의 이야기로 엮었어요</p>"
+    +'<div class="yday-body">'+sum.paragraphs.map(function(p){return "<p>"+linkTerms(p,seen)+"</p>";}).join("")+"</div>"
+    +'<section class="yday-sources"><h3>어제 뉴스 원문과 해설</h3>'
+    +list.map(function(n,i){
+        return '<div class="yday-item"><span class="row" style="gap:6px;flex-wrap:wrap">'
+          +'<span class="badge">'+esc(n.category)+"</span>"+afternoonBadge(n)
+          +(n.isCore?'<span class="badge core">핵심 뉴스</span>':"")
+          +'<span class="meta">'+(i+1)+"번 · "+esc(n.source)+"</span></span>"
+          +'<p class="yday-item-title">'+esc(n.title)+"</p>"
+          +'<div class="yday-actions">'
+          +(isDeep(n)?'<button type="button" class="deep-go" data-action="open-deep" data-id="'+n.id+'" aria-label="'+esc(n.title)+' 깊게 읽기 해설 열기">깊게 읽기 해설</button>':"")
+          +'<a class="origin-go" href="'+esc(n.url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(n.title)+' 원문 보기 ('+esc(n.source)+')">원문 보기 '+ICONS.ext+"</a>"
+          +"</div></div>";
+      }).join("")
+    +"</section></article>";
+  return h;
+}
 function archiveDates(){
   var map={};
   NEWS.forEach(function(n){
@@ -515,14 +635,15 @@ function deepCard(n,i){
     +bookmarkBtn(n.id)+"</div></div>";
 }
 function deepList(){
+  if(state.deepDay==="yesterday") return yesterdaySection();
   var news=todayNews().filter(isDeep);
   var morning=news.filter(function(n){return !isAfternoon(n);});
   var afternoon=news.filter(isAfternoon);
   var heis=NEWS.filter(function(n){return n.kind==="heisenberg"&&isDeep(n);});
   var merPosts=MER_POSTS.filter(function(p){return p.publishedDate===DATA.date;});
   var filters=[["all","전체"],["news","브리핑 뉴스"]].concat(afternoon.length?[["afternoon","오후 업데이트"]]:[]).concat([["heisenberg","하이젠버그"],["mer","메르의 블로그"]]);
-  var h='<h1>깊게 읽기</h1>'
-    +'<p class="sub">'+fmtDate(DATA.date)+' 브리핑 '+news.length+'건 전부를, 요약이 아니라 뉴스가 왜 이렇게 됐는지 번호를 따라가며 읽어요. 1차 '+morning.length+'건은 오전 09:20쯤 마무리'+(afternoon.length?'되고, 오후 업데이트 '+afternoon.length+'건은 18:30쯤 따로 붙어요.':'됐어요.')+'</p>'
+  var h='<h1>깊게 읽기</h1>'+dayTabs()
+    +'<p class="sub" style="margin-top:16px">'+fmtDate(DATA.date)+' 브리핑 '+news.length+'건 전부를, 요약이 아니라 뉴스가 왜 이렇게 됐는지 번호를 따라가며 읽어요. 1차 '+morning.length+'건은 오전 09:20쯤 마무리'+(afternoon.length?'되고, 오후 업데이트 '+afternoon.length+'건은 18:30쯤 따로 붙어요.':'됐어요.')+'</p>'
     +overviewSection(morning,afternoon,heis)
     +'<div class="filter-row" style="margin-top:22px" role="group" aria-label="깊게 읽기 출처 필터">'+filters.map(function(f){
       return '<button type="button" class="chip'+(state.deepFilter===f[0]?" sel":" plain")+'" data-action="deep-filter" data-id="'+f[0]+'" aria-pressed="'+(state.deepFilter===f[0])+'">'+f[1]+"</button>";}).join("")+"</div>";
@@ -957,7 +1078,8 @@ function render(keepScroll){
 document.addEventListener("click",function(e){
   var el=e.target.closest("[data-action]"); if(!el) return;
   var act=el.getAttribute("data-action"), id=el.getAttribute("data-id");
-  if(act==="tab"){state.tab=id;state.deepId=null;state.detailId=null;render();}
+  if(act==="tab"){state.tab=id;state.deepId=null;state.detailId=null;if(id==="deep")state.deepDay="today";render();}
+  else if(act==="deep-day"){state.deepDay=id;state.deepId=null;state.detailId=null;render();}
   else if(act==="open-deep"){state.deepId=+id;state.detailId=null;state.tab="deep";state.sheet=null;render();}
   else if(act==="open-news"){var on=newsMap[+id];
     if(on&&isDeep(on)){state.deepId=+id;state.detailId=null;state.tab="deep";}
@@ -1035,6 +1157,11 @@ if((state.notify.morning||state.notify.afternoon)&&notifyPermission()!=="granted
 registerServiceWorker();
 scheduleAllNotify();
 render();
+/* 자정이 지나면 새로 올라온 브리핑 기준으로 오늘/어제가 바뀌도록 한 번 다시 불러온다. */
+(function(){
+  var now=new Date(), next=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1,0,0,5);
+  setTimeout(function(){try{location.reload();}catch(e){render(true);}},next-now);
+})();
 })();
 </script>
 </body>
