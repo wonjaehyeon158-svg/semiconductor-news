@@ -263,10 +263,30 @@ details.answer p{padding-bottom:14px}
 .day-tab.sel{background:var(--accent);color:var(--accent-ink);box-shadow:var(--shadow)}
 .yday-article{margin-top:18px}
 .yday-article h2{font-size:24px;line-height:1.4}
-.yday-body{margin-top:8px}
-.yday-body p{font-size:17.5px;line-height:1.85;margin:18px 0 0}
+.yday-topic{margin-top:24px}
+.yday-topic+.yday-topic{border-top:1px solid var(--border);padding-top:22px}
+.yday-topic h3{font-size:18px;line-height:1.45;margin:0}
+.yday-points{margin:12px 0 0;padding:0;list-style:none;counter-reset:yday}
+.yday-points li{counter-increment:yday;position:relative;padding-left:30px;margin:10px 0;
+  font-size:16.5px;line-height:1.75}
+.yday-points li::before{content:counter(yday) ".";position:absolute;left:0;top:0;
+  font-weight:900;color:var(--accent)}
 .yday-sources{margin-top:30px}
-.yday-sources h3{font-size:18px;margin:0}
+.yday-sources>h3{font-size:18px;margin:0}
+.yday-group{font-size:15px;margin:20px 0 0}
+.yday-group .meta{font-size:12.5px;margin-left:6px}
+/* 직접 연결되는 뉴스 */
+.direct-links{margin-top:28px}
+.direct-links h2{font-size:18px;margin:0}
+.direct-link{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;
+  padding:16px 0;border-top:1px solid var(--border);min-height:44px}
+.direct-link:first-of-type{margin-top:8px}
+.direct-link:active{background:var(--surface-soft)}
+.direct-main{flex:1;min-width:0}
+.direct-date{display:block;color:var(--dim);font-size:12.5px;font-weight:800}
+.direct-title{display:block;font-size:16px;font-weight:800;line-height:1.5;margin-top:4px}
+.direct-reason{display:block;color:var(--dim);font-size:14px;line-height:1.65;margin-top:5px}
+.direct-go{flex:none;color:var(--accent);font-size:24px;font-weight:800;line-height:1.2;margin-top:2px}
 .yday-item{padding:16px 0;border-top:1px solid var(--border)}
 .yday-item:first-of-type{margin-top:12px}
 .yday-item-title{font-size:16.5px;font-weight:800;line-height:1.5;margin:7px 0 0}
@@ -303,22 +323,47 @@ var MER_POSTS=[
 ];
 
 /* 어제 뉴스 요약: 날짜(YYYY-MM-DD)를 키로, 그날 브리핑 전체(1차+오후 업데이트)를
-   기사별 나열이 아니라 인과로 엮은 하나의 글로 둔다.
+   긴 이야기로 쓰지 않고 주제별로 나눠 짧게 요약한다.
+   각 주제마다 번호는 1번부터 다시 시작하고, 항목은 주제당 2~3개의
+   짧은 한 문장으로 제한한다. 요약에 중점을 두고 길게 쓰지 않는다.
    매일 브리핑 데이터(DATA.date)가 새 날짜로 교체되면 어제 날짜도 하루씩 밀린다.
-   손으로 쓴 요약이 있는 날짜는 그 글을 쓰고, 없는 날짜는 그날 브리핑 전체를
-   주제별 인과 흐름으로 자동 생성해 보여주므로 자정이 지나도 어제 글이 함께 바뀐다. */
+   손으로 쓴 요약이 있는 날짜는 그 요약을 쓰고, 없는 날짜는 그날 브리핑을
+   주제별로 묶어 같은 형식으로 자동 생성한다. */
 var YESTERDAY_SUMMARIES={
  "2026-12-07":{
-  title:"수요는 폭증하는데 가격은 갈라졌다, 어제 반도체를 관통한 하나의 흐름",
-  paragraphs:[
-   "어제 뉴스의 출발점은 AI(인공지능) 데이터센터 수요가 메모리 공급을 앞질렀다는 사실이다. 일부 메모리 가격은 1년 새 열 배로 뛰었고, SK하이닉스는 2029년까지 D램과 HBM(고대역폭메모리) 물량을 완판한 것으로 전해졌으며, 애플과 아마존 같은 고객사는 전자제품 가격을 올려 부담이 소비자까지 번지고 있다. 그런데 같은 날 나온 가격 지표는 이 뜨거운 흐름이 한 방향으로만 가지 않는다고 말한다. 11월 PC용 DDR4 고정거래가격은 전월보다 1.8% 오르는 데 그쳐 상승세가 둔화했고, 낸드는 8.0% 내리며 23개월 만에 하락으로 돌아섰다. 오후 업데이트에서 삼성전자가 4분기 D램 가격을 전 분기보다 20% 안팎 올렸고 그 인상 폭이 HBM과 서버용 D램에서 특히 컸다는 소식까지 겹치면 그림은 더 분명해진다. 메모리가 식은 것이 아니라, AI용 첨단 메모리와 범용 메모리의 가격이 서로 다른 길로 갈라지기 시작한 것이다.",
-   "가격을 끌어올린 수요 쪽에서는 투자 규모 자체가 뉴스가 됐다. 내년 빅테크의 AI 인프라 투자는 1,900조 원 선에 근접할 것으로 전망되지만, 월가는 2028년부터 그 증가세가 둔화할 것으로 본다. 그래서 지금이 한국 메모리가 초격차를 굳힐 골든타임이라는 해석이 붙는다. 이 돈은 메모리 구매에서 멈추지 않는다. GS그룹은 강원 동해시에 15조 원을 투입해 1,200메가와트 규모 AI 데이터센터를 짓고 앤트로픽을 핵심 임차인으로 들이는 협의를 계약 직전 단계까지 진전시켰고, SK그룹은 HBM 증설과 데이터센터 구축을 동시에 추진하고 있다. 수요가 칩에서 인프라 전체로 넓어지는 만큼, 빅테크 투자가 꺾이는 순간 메모리와 데이터센터가 함께 흔들릴 수 있다는 부담도 같은 속도로 커진다.",
-   "공급 쪽 기업들은 이 수요를 잡기 위해 경쟁의 축을 옮기고 있다. 삼성전자와 SK하이닉스는 HBM4와 차세대 제품 공급을 늘리는 데서 그치지 않고, 조직개편을 통해 빅테크의 자체 AI 반도체 개발 단계부터 메모리를 함께 설계하는 역량을 강화하기로 했다. 구글과 아마존 등 빅테크의 자체 ASIC(주문형 반도체) 출하량이 내년 85% 늘어날 것으로 예상되기 때문이다. 오후 뉴스는 그 이유를 한 번 더 보여준다. 엔비디아는 SK하이닉스와 TSMC 매출의 각각 약 20%를 차지하는 최대 고객이고, SK하이닉스 HBM 매출에서 차지하는 비중은 최대 70%로 추정돼, 고객 한 곳의 변화가 곧 공급업체의 리스크가 된다. 그런데 고부가 시장으로 피한다고 안전해지는 것도 아니다. 중국 창신메모리는 범용 D램으로 급성장하는 동시에 HBM3E 양산 초기 수율이 예상치를 웃도는 약 40%에 이른 것으로 전해졌고, 삼성전자는 메모리 보드 가격을 약 15% 더 내야 하는 원가 부담까지 안고 있다. 즉 한국 기업의 과제는 수요를 받는 일이 아니라, 고객을 넓히고 공동 설계를 선점하면서 중국의 추격과 원가 상승을 함께 버티는 일이 됐다.",
-   "기술 경쟁의 무대도 웨이퍼 위에서만 벌어지지 않는다. TSMC는 2028년 양산을 목표로 하는 1.4나노 공정 A14의 고객사 설계 지원을 먼저 갖춰, 양산 전에 차세대 AI 반도체 수주를 선점하려 한다. 반면 삼성 파운드리는 성숙 공정에서 흑자를 내고도 엑시노스 물량과 선단 공정의 손실, 테일러 공장의 감가상각 부담 때문에 내년에도 적자가 이어질 수 있다는 전망이 나왔다. 수주를 늘리는 것만으로는 이익이 되지 않고 수율과 출하 물량이 비용을 흡수해야 한다는 뜻이다. 같은 이유로 GPU(그래픽처리장치)와 HBM을 하나로 묶는 CoWoS 같은 2.5D 패키징이 병목 해소의 열쇠로 떠올랐고, 삼성과 SK하이닉스는 일본 연구 거점을 통해 적층과 열관리, 소재·장비 협력을 넓히고 있다. KAIST가 레이저로 뉴런과 시냅스 기능을 한 소자에 구현한 이중 모드 멤리스터 연구까지 보면, 어제의 기술 뉴스는 더 작게 만드는 경쟁에서 더 잘 연결하고, 더 적게 움직이고, 더 효율적으로 계산하는 경쟁으로 무게중심이 이동하고 있음을 보여준다. 다만 멤리스터 성과는 아직 시뮬레이션 단계라는 점은 구분해야 한다.",
-   "이 모든 움직임은 공장 투자와 생태계로 이어진다. SK하이닉스 용인, 삼성전자 평택, 마이크론, 테라팹 등 초대형 팹 네 곳의 투자가 동시에 진행되면서 장비 발주와 반입 일정이 구체화됐고, 국내 소재·부품·장비 업체의 내년 실적 전망도 밝아졌다. 지난달 반도체 수출이 629억8000만달러로 월간 역대 최대를 기록한 것도 고부가 메모리 호황의 결과다. 그러나 오후에 나온 중소기업 지표는 이 호황이 산업 전체에 고르게 번지지 않았음을 보여준다. 중소기업 업황 지수는 대·중견기업보다 낮았고 설계 분야는 더 부진했으며, 응답 기업의 35.4%는 중국의 기술 추격과 저가 공세를 가장 큰 위협으로 꼽았다. 대기업 메모리의 초호황과 설계·소부장 생태계의 체감 온도가 갈라지는 구조가 어제 하루에도 그대로 드러난 셈이다.",
-   "마지막으로 정책 변수가 이 흐름 전체를 흔들 수 있는 위치에 서 있다. 미국은 ASML의 EUV(극자외선) 장비에 이어 DUV(심자외선) 장비와 유지·보수 서비스까지 대중국 통제를 넓히려 하고, 네덜란드는 자국 기업의 경쟁력이 훼손된다며 반발하고 있다. 한국을 향해서는 반도체 클러스터 조성과 정책금융 같은 산업정책 자체를 과잉생산의 근거로 거론하며 최대 15%의 추가 관세를 제안했고, 이행이 불만족스러우면 25%까지 올릴 수 있다는 단서를 붙였다. 한국 기업 두 곳이 세계 D램 시장의 70% 이상을 차지하는 만큼, 이 압박은 단순한 통상 뉴스가 아니라 메모리 공급 구조 전체를 건드리는 변수다. 결국 어제는 AI 수요 폭증이 가격과 투자와 기술 경쟁을 한꺼번에 끌어올린 날이면서, 품목별 가격 양극화, 중국의 추격, 고객 집중, 생태계의 온도 차, 수출통제와 관세라는 다섯 가지 균열이 동시에 커진 날이었다. 앞으로 봐야 할 것은 수요가 얼마나 큰지가 아니라, 첨단 메모리 공급과 공동 설계, 패키징과 수율에서 누가 그 수요를 이익으로 바꿔내느냐다."
+  title:"수요는 폭증하는데 가격은 갈라진 하루",
+  topics:[
+   {title:"메모리 가격 양극화",points:[
+    "AI(인공지능) 데이터센터 수요 급증으로 일부 메모리 가격은 1년 새 10배로 뛰었음.",
+    "11월 낸드 가격은 8.0% 내리며 23개월 만에 하락으로 돌아섰음.",
+    "삼성전자는 4분기 D램 가격을 전 분기보다 20% 안팎 올렸음."]},
+   {title:"HBM 경쟁과 중국의 추격",points:[
+    "삼성전자와 SK하이닉스는 HBM(고대역폭메모리) 공급을 확대하고 있음.",
+    "중국 창신메모리의 올해 1~3분기 누적 매출은 738% 증가했음.",
+    "창신메모리의 HBM3E 수율은 약 40%로 예상치를 웃돌았음."]},
+   {title:"빅테크 투자와 고객 다변화",points:[
+    "내년 빅테크 AI 인프라 투자는 1,900조 원 선에 근접할 전망임.",
+    "SK그룹은 HBM 증설과 AI 데이터센터 구축을 동시에 추진하고 있음.",
+    "엔비디아는 SK하이닉스 HBM 매출의 최대 70%를 차지하는 것으로 추정됨."]},
+   {title:"팹 투자와 기술 경쟁",points:[
+    "초대형 팹 네 곳의 투자가 동시에 진행되며 장비·소재 수요가 늘 전망임.",
+    "TSMC는 2028년 양산 목표인 1.4나노 A14의 고객 설계 지원을 갖췄음.",
+    "CoWoS는 GPU(그래픽처리장치)와 HBM 병목을 해소하는 핵심 기술로 주목받고 있음."]},
+   {title:"정책 변수와 생태계 온도 차",points:[
+    "미국은 ASML 대중국 장비 통제를 EUV(극자외선)에서 DUV(심자외선)와 유지·보수까지 넓히려 하고 있음.",
+    "미국은 한국 산업정책을 근거로 최대 15%의 추가 관세를 제안했음.",
+    "반도체 수출은 월간 역대 최대를 기록했지만 중소기업 업황은 대·중견기업보다 낮았음."]}
   ]
  }
+};
+
+/* 직접 연결되는 뉴스: 현재 뉴스 ID를 키로, 직접 인과·후속 관계가 확인된
+   이전 뉴스만 둔다. 같은 주제·기업·키워드만 겹치거나 같은 사건을 다시
+   보도한 뉴스는 연결하지 않는다. 연결이 없으면 섹션을 표시하지 않는다. */
+var DIRECT_NEWS_LINKS={
+ 27:[{id:16,reason:"이 뉴스의 앞 단계 — 엔비디아 의존을 낮추려는 고객 다변화와 빅테크 자체 AI 프로세서 확대가 먼저 보도됐음."}],
+ 32:[{id:6,reason:"이 뉴스의 앞 단계 — TSMC가 2028년 양산 목표 A14의 고객 설계 지원을 먼저 갖췄음."}],
+ 33:[{id:3,reason:"이 뉴스의 원인 — 미국이 ASML 대중국 장비 통제를 추진하자 네덜란드가 반발했음."}]
 };
 
 /* 용어 → 개념 (깊게 읽기 본문 밑줄용) */
@@ -483,43 +528,27 @@ function dayTabs(){
     +'<button type="button" role="tab" class="day-tab'+(state.deepDay==="yesterday"?" sel":"")+'" data-action="deep-day" data-id="yesterday" aria-selected="'+(state.deepDay==="yesterday")+'">어제 뉴스<small>'+fmtDate(y)+'</small></button>'
     +"</div>";
 }
-function yesterdayFallback(list,morning,afternoon){
+function yesterdayFallback(list){
   /* 손으로 쓴 요약이 없는 날짜용 자동 생성:
-     그날 브리핑 전체를 주제 축으로 묶어, 각 뉴스의 핵심 사실과
-     "왜 중요한가"를 인과 접속으로 이어 하나의 이야기로 만든다. */
-  function facts(items){
-    return items.map(function(n){
-      var f=(n.summary&&n.summary[0])||n.title;
-      var w=(n.why||"").split(". ").filter(Boolean);
-      return f.replace(/\.$/,"")+"는 점이 핵심이다. "+(w.length?w.join(". "):"");
-    }).join(" ");
-  }
+     그날 브리핑을 주제별로 묶고, 주제마다 핵심 요약 문장 2~3개만 둔다.
+     긴 이야기로 풀지 않는다. */
   function bucket(cats){return list.filter(function(n){return cats.indexOf(n.category)>=0;});}
-  var core=list.filter(function(n){return n.isCore;});
-  var paras=[];
-  paras.push(fmtDate(yesterdayDate())+" 브리핑은 1차 "+morning.length+"건"
-    +(afternoon.length?"에 오후 업데이트 "+afternoon.length+"건이 더해져 총 "+list.length+"건":" 총 "+list.length+"건")
-    +"으로 이뤄졌다. 이날 흐름의 중심에는 "
-    +(core.length?core.map(function(n){return "‘"+n.title+"’";}).join(", "):"‘"+list[0].title+"’")
-    +" 같은 소식이 있었고, 나머지 뉴스들은 이 중심 흐름이 가격과 투자, 기술 경쟁과 정책으로 어떻게 번지는지를 보여준다.");
-  var mem=bucket(["메모리"]);
-  if(mem.length) paras.push("먼저 메모리 쪽에서는 수요와 공급의 균형이 가격으로 드러났다. "+facts(mem)
-    +" 결국 같은 메모리라도 품목과 용도에 따라 흐름이 갈릴 수 있어, 가격 방향만으로 시장 전체를 판단하면 안 되는 국면이다.");
-  var biz=bucket(["기업","파운드리","공정"]);
-  if(biz.length) paras.push("기업과 공정 쪽에서는 이 수요를 누가 어떤 방식으로 가져갈지가 경쟁의 축이 됐다. "+facts(biz)
-    +" 수요가 커질수록 양산 능력만이 아니라 고객과의 연결, 수율, 일정이 함께 실적을 가르는 구조다.");
-  var pkg=bucket(["패키징","장비·소재"]);
-  if(pkg.length) paras.push("그 경쟁은 칩 자체를 넘어 연결과 생산 기반으로도 번졌다. "+facts(pkg)
-    +" 첨단 칩의 성능이 패키징과 장비·소재 공급에 달려 있는 만큼, 후공정과 소부장의 움직임이 곧 전체 공급망의 속도를 정한다.");
-  var pol=bucket(["시장·정책"]);
-  if(pol.length) paras.push("시장과 정책 변수는 이 흐름 전체를 흔들 수 있는 위치에 있다. "+facts(pol)
-    +" 기술과 수요만으로 설명되지 않는 변수가 커질수록, 기업 전략과 산업정책을 함께 읽어야 하는 이유가 여기에 있다.");
-  var rest=list.filter(function(n){return ["메모리","기업","파운드리","공정","패키징","장비·소재","시장·정책"].indexOf(n.category)<0;});
-  if(rest.length) paras.push("그 밖의 소식도 같은 흐름의 다른 단면을 보여준다. "+facts(rest));
-  var comments=core.map(function(n){return n.deepComment;}).filter(Boolean);
-  paras.push("정리하면 이날 뉴스는 하나의 사건이 아니라, 수요가 가격을 움직이고 가격이 투자와 기술 경쟁을 부르며, 그 경쟁이 다시 정책 변수와 맞물리는 연쇄로 읽어야 한다."
-    +(comments.length?" "+comments.join(" "):""));
-  return {title:fmtDate(yesterdayDate())+" 브리핑을 하나의 흐름으로",paragraphs:paras};
+  var groups=[
+    ["메모리 가격과 공급",bucket(["메모리"])],
+    ["기업·파운드리·공정 경쟁",bucket(["기업","파운드리","공정"])],
+    ["패키징과 장비·소재",bucket(["패키징","장비·소재"])],
+    ["시장과 정책 변수",bucket(["시장·정책"])]
+  ];
+  var rest=list.filter(function(n){
+    return ["메모리","기업","파운드리","공정","패키징","장비·소재","시장·정책"].indexOf(n.category)<0;});
+  if(rest.length) groups.push(["그 밖의 소식",rest]);
+  var topics=groups.filter(function(g){return g[1].length;}).map(function(g){
+    var items=g[1].slice().sort(function(a,b){return (b.isCore?1:0)-(a.isCore?1:0);});
+    var points=items.map(function(n){return (n.summary&&n.summary[0])||n.title;}).slice(0,3);
+    if(points.length<2&&items[0].summary) points=items[0].summary.slice(0,3);
+    return {title:g[0],points:points.slice(0,3)};
+  }).filter(function(topic){return topic.points.length>=2;});
+  return {title:fmtDate(yesterdayDate())+" 핵심 요약",topics:topics};
 }
 function yesterdaySection(){
   var ds=yesterdayDate(), list=newsOn(ds);
@@ -529,27 +558,54 @@ function yesterdaySection(){
   if(!list.length){
     return h+'<div class="card empty" style="margin-top:18px">어제 뉴스가 없습니다</div>';
   }
-  var sum=YESTERDAY_SUMMARIES[ds]||yesterdayFallback(list,morning,afternoon);
+  var sum=YESTERDAY_SUMMARIES[ds]||yesterdayFallback(list);
   var seen={};
-  h+='<article class="article yday-article"><p class="eyebrow">'+fmtDate(ds)+' · 어제 브리핑 전체</p>'
-    +"<h2>"+esc(sum.title)+"</h2>"
-    +'<p class="meta" style="margin-top:10px">1차 '+morning.length+"건"
-    +(afternoon.length?" · 오후 업데이트 "+afternoon.length+"건":"")+" · 총 "+list.length+"건을 하나의 이야기로 엮었어요</p>"
-    +'<div class="yday-body">'+sum.paragraphs.map(function(p){return "<p>"+linkTerms(p,seen)+"</p>";}).join("")+"</div>"
-    +'<section class="yday-sources"><h3>어제 뉴스 원문과 해설</h3>'
-    +list.map(function(n,i){
+  function sourceGroup(title,items){
+    if(!items.length) return "";
+    return '<h4 class="yday-group">'+title+'<span class="meta">'+items.length+'건</span></h4>'
+      +items.map(function(n){
         return '<div class="yday-item"><span class="row" style="gap:6px;flex-wrap:wrap">'
           +'<span class="badge">'+esc(n.category)+"</span>"+afternoonBadge(n)
           +(n.isCore?'<span class="badge core">핵심 뉴스</span>':"")
-          +'<span class="meta">'+(i+1)+"번 · "+esc(n.source)+"</span></span>"
+          +'<span class="meta">'+esc(n.source)+"</span></span>"
           +'<p class="yday-item-title">'+esc(n.title)+"</p>"
           +'<div class="yday-actions">'
           +(isDeep(n)?'<button type="button" class="deep-go" data-action="open-deep" data-id="'+n.id+'" aria-label="'+esc(n.title)+' 깊게 읽기 해설 열기">깊게 읽기 해설</button>':"")
           +'<a class="origin-go" href="'+esc(n.url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(n.title)+' 원문 보기 ('+esc(n.source)+')">원문 보기 '+ICONS.ext+"</a>"
           +"</div></div>";
+      }).join("");
+  }
+  h+='<article class="article yday-article"><p class="eyebrow">어제 뉴스 · '+fmtDate(ds)+' · 브리핑 '+list.length+"건"
+    +(afternoon.length?" (1차 "+morning.length+"건 · 오후 업데이트 "+afternoon.length+"건)":"")+"</p>"
+    +"<h2>"+esc(sum.title)+"</h2>"
+    +sum.topics.map(function(topic,ti){
+        return '<section class="yday-topic" aria-label="어제 뉴스 주제 '+(ti+1)+'"><h3>'
+          +linkTerms(topic.title,seen)+"</h3>"
+          +'<ol class="yday-points">'+topic.points.slice(0,3).map(function(point){
+              return "<li>"+linkTerms(String(point).replace(/^\s*\d+[.)]\s*/,""),seen)+"</li>";
+            }).join("")+"</ol></section>";
       }).join("")
+    +'<section class="yday-sources"><h3>어제 뉴스 원문과 해설</h3>'
+    +sourceGroup("1차 브리핑",morning)
+    +sourceGroup("오후 업데이트 · 2차 브리핑",afternoon)
     +"</section></article>";
   return h;
+}
+function directLinksSection(n){
+  var links=(DIRECT_NEWS_LINKS[n.id]||[]).map(function(link){
+    var prev=newsMap[link.id];
+    if(!prev||!isDeep(prev)) return "";
+    return '<button type="button" class="direct-link" data-action="open-deep" data-id="'+prev.id
+      +'" aria-label="'+esc(prev.title)+' 깊게 읽기 해설 보기">'
+      +'<span class="direct-main"><span class="direct-date">'+fmtDate(prev.date)+" · "
+      +(isAfternoon(prev)?"오후 업데이트 · 2차 브리핑":"1차 브리핑")+"</span>"
+      +'<span class="direct-title">'+esc(prev.title)+"</span>"
+      +'<span class="direct-reason">'+esc(link.reason)+"</span></span>"
+      +'<span class="direct-go" aria-hidden="true">›</span></button>';
+  }).join("");
+  if(!links) return "";
+  return '<section class="direct-links" aria-label="직접 연결되는 뉴스"><h2>직접 연결되는 뉴스</h2>'
+    +links+"</section>";
 }
 function archiveDates(){
   var map={};
@@ -703,6 +759,7 @@ function deepArticle(n){
         +(n.caution?'<br><br><b>읽을 때 주의</b><br>'+esc(n.caution):"")+"</div>"
       :"")
     +'<p style="margin:20px 0 0"><a class="source-link" href="'+esc(n.url)+'" target="_blank" rel="noopener noreferrer">원문 보기 · '+esc(n.source)+ICONS.ext+"</a></p>"
+    +directLinksSection(n)
     +((n.threadIds&&n.threadIds.length)?'<p class="thread">주제 스레드 · '+esc(n.threadIds.join(" · "))+"</p>":"")
     +"</article>";
   return h;
