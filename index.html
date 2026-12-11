@@ -39,7 +39,7 @@ body{margin:0;background:var(--bg);color:var(--text);
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;min-height:36px}
 a{color:var(--accent)}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:2.5px solid var(--coral);outline-offset:2px}
-main{max-width:520px;margin:0 auto;padding:26px 16px 128px}
+main{max-width:520px;margin:0 auto;padding:14px 16px 128px}
 h1{font-size:27px;font-weight:800;line-height:1.3;margin:0;letter-spacing:-.03em}
 h2{font-size:18px;font-weight:800;line-height:1.4;margin:0;letter-spacing:-.01em}
 h1,h2,.deep-title,.concept-name,.overview-title,.yday-item-title,.direct-title{word-break:keep-all;overflow-wrap:break-word}
@@ -342,9 +342,87 @@ details.answer p{padding-bottom:14px}
   .overview-stats{grid-template-columns:repeat(2,1fr)}
   .notify-row{grid-template-columns:72px 1fr auto;gap:10px}
 }
+/* 상단 바 + Papers (PaperScroll 영어 논문 피드) */
+.topbar{position:sticky;top:0;z-index:20;background:rgba(250,247,240,.95);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.topbar-in{max-width:520px;margin:0 auto;display:flex;align-items:center;
+  justify-content:space-between;padding:10px 16px}
+.papers-btn{display:inline-flex;align-items:center;gap:6px;border-radius:999px;
+  padding:8px 16px;font-size:14px;font-weight:800;background:var(--accent);color:#fff;min-height:40px}
+.papers-btn.on{background:var(--cta)}
+.papers-btn svg{width:16px;height:16px;flex:none}
+.paper-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:8px}
+.paper-back{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--border);
+  background:var(--surface);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:800;min-height:40px}
+.paper-back svg{width:17px;height:17px}
+.paper-counter{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--dim)}
+.paper-eyebrow{margin:20px 0 0}
+.paper-h1{margin-top:6px}
+.paper-topic-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.paper-topic{border-radius:999px;background:var(--accent);color:#fff;
+  padding:6px 14px;font-size:14px;font-weight:800}
+.paper-topic-note{font-size:12px;color:var(--dim)}
+.paper-guide{color:var(--dim);font-size:14px;line-height:1.65;margin:10px 0 0}
+.paper-filters{display:flex;gap:8px;margin-top:16px}
+.paper-filter{border-radius:999px;padding:8px 16px;font-size:14px;font-weight:800;min-height:40px;
+  border:1px solid var(--border);background:var(--surface);color:var(--dim)}
+.paper-filter.sel{background:var(--cta);color:#fff;border-color:var(--cta)}
+.paper-card{margin-top:16px;background:var(--surface);border:1px solid var(--border);
+  border-radius:20px;padding:20px;box-shadow:0 2px 14px rgba(26,26,26,.05)}
+.paper-meta{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);margin:0;line-height:1.6;word-break:break-word}
+.paper-meta span{color:var(--dim)}
+.paper-title{font-size:22px;font-weight:800;line-height:1.35;letter-spacing:-.01em;margin:8px 0 0}
+.paper-authors{color:var(--dim);font-size:14px;line-height:1.65;margin:8px 0 0}
+.paper-arxiv{font-family:var(--mono);font-size:12px;color:var(--dim);margin:4px 0 0}
+.paper-blocks{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.paper-block{background:var(--section);border-radius:16px;padding:12px 16px}
+.paper-block h3{margin:0}
+.paper-block p{margin:6px 0 0;font-size:15px;line-height:1.65}
+mark.paper-num{background:var(--warn);border-radius:6px;padding:0 4px;
+  font-family:var(--mono);font-weight:700;color:var(--text)}
+.paper-note{font-size:12px;color:var(--dim);margin:10px 0 0}
+.paper-abstract-btn{display:flex;width:100%;align-items:center;justify-content:space-between;
+  border:1px solid var(--border);border-radius:999px;padding:10px 16px;margin-top:12px;
+  font-size:14px;font-weight:800;min-height:44px;background:var(--surface)}
+.paper-abstract-btn svg{width:18px;height:18px;flex:none;transition:transform .18s ease}
+.paper-abstract-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
+@media(prefers-reduced-motion:reduce){.paper-abstract-btn svg{transition:none}}
+.paper-abstract{font-size:15px;line-height:1.65;margin:12px 0 0}
+.paper-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.paper-links a{display:inline-flex;align-items:center;gap:6px;border-radius:999px;
+  background:var(--section);padding:8px 14px;font-size:14px;font-weight:800;
+  color:var(--accent);text-decoration:none;min-height:40px}
+.paper-links svg{width:14px;height:14px}
+.paper-actions{display:flex;gap:8px;border-top:1px solid var(--border);padding-top:16px;margin-top:16px}
+.paper-action{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
+  border-radius:999px;padding:10px 16px;font-size:14px;font-weight:800;min-height:44px;
+  border:1px solid var(--border);background:var(--surface)}
+.paper-action svg{width:17px;height:17px;flex:none}
+.paper-action.liked{background:var(--coral);color:#fff;border-color:var(--coral)}
+.paper-action.saved{background:var(--accent);color:#fff;border-color:var(--accent)}
+.paper-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+.paper-nav-btn{display:inline-flex;align-items:center;gap:6px;border-radius:999px;
+  padding:10px 16px;font-size:14px;font-weight:800;min-height:44px;
+  border:1px solid var(--border);background:var(--surface)}
+.paper-nav-btn.next{background:var(--cta);color:#fff;border-color:var(--cta)}
+.paper-nav-btn svg{width:17px;height:17px}
+.paper-nav-btn:disabled{opacity:.4;cursor:default}
+.paper-dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.paper-dots span{width:8px;height:8px;border-radius:999px;background:var(--border)}
+.paper-dots span.on{background:var(--accent)}
+.paper-credit{margin:32px 0 0;text-align:center;font-size:12px;line-height:1.65;color:var(--dim)}
+.paper-empty{margin-top:16px;background:var(--surface);border:1px solid var(--border);
+  border-radius:20px;padding:24px;text-align:center;box-shadow:var(--shadow)}
+.paper-empty p{margin:0}
+.paper-empty .t{font-weight:800}
+.paper-empty .d{color:var(--dim);font-size:14px;margin-top:6px}
+.paper-browse{margin-top:16px;border-radius:999px;background:var(--cta);color:#fff;
+  padding:10px 20px;font-size:14px;font-weight:800;min-height:44px}
 </style>
 </head>
 <body>
+<header class="topbar"><div class="topbar-in"><span></span><button type="button" id="papers-toggle" class="papers-btn" data-action="papers-toggle" aria-label="Open Papers" aria-pressed="false"></button></div></header>
 <main id="app"></main>
 <nav class="tabbar" aria-label="주요 탭"><div class="tabbar-in" id="tabbar"></div></nav>
 <div id="sheet-root"></div>
@@ -529,6 +607,13 @@ var ALIASES=[
 ];
 
 /* 저장 (이 기기에만) */
+/* Papers: PaperScroll 영어 논문 피드 (정적 버전). 논문 10편은 arXiv 메타데이터
+   (pedot-oect-arxiv-10.json) 그대로이고, Problem/Method/Result는 각 논문 초록의
+   원문 문장이다. 주제를 바꾸려면 PAPER_TOPIC과 PAPERS만 교체하면 된다.
+   Like/Save는 정적 버전이라 localStorage(semi-paperLiked/semi-paperSaved)에 저장한다. */
+var PAPER_TOPIC="PEDOT:PSS OECT";
+var PAPERS=[{"arxivId":"2608.07130","title":"Morphology Engineering of Mixed Ionic Electronic Conductors through Aqueous Phase Separation","published":"2026-08-07","authors":["Siqi Wang","Maria Restrepo","John Linkhorst","Matthias Wessling"],"categories":["cond-mat.mtrl-sci"],"abstract":"The performance of organic electrochemical transistors (OECTs) is fundamentally governed by the interplay between ionic accessibility and electronic transport within organic mixed ionic-electronic conductors. Although increasing channel thickness enhances transconductance, it also prolongs ion transport, resulting in the well-known gain-speed trade-off. Here, we demonstrate that engineering the internal morphology of PEDOT:PSS:PEI films through pH-induced aqueous phase separation provides an effective route to mitigate this limitation. The resulting interconnected pore network promotes electrolyte penetration and increases the electrochemically addressable volume, while DMSO treatment and annealing enhance the continuity and ordering of the PEDOT-rich electronic phase. Consequently, porous OECT channels achieve a transconductance of 30 mS and a response time of 13 ms at an ultralow gate voltage of 0.05 V despite channel thicknesses exceeding 100 um. Comparison of films with comparable electronic conductivity but different pore architectures identifies morphology as the dominant factor governing device performance, supporting a transition from predominantly surface-limited modulation toward spatially distributed mixed ionic-electronic transport. Beyond demonstrating a scalable water-based fabrication strategy, this work establishes internal morphology as a design parameter that complements molecular structure and device geometry in organic mixed conductors, providing a general framework for the development of high-performance OECTs, soft bioelectronics, and future neuromorphic materials.","problem":"Although increasing channel thickness enhances transconductance, it also prolongs ion transport, resulting in the well-known gain-speed trade-off.","method":"Here, we demonstrate that engineering the internal morphology of PEDOT:PSS:PEI films through pH-induced aqueous phase separation provides an effective route to mitigate this limitation.","result":"Consequently, porous OECT channels achieve a transconductance of 30 mS and a response time of 13 ms at an ultralow gate voltage of 0.05 V despite channel thicknesses exceeding 100 um."},{"arxivId":"2604.00501","title":"Organic Electrochemical Transistor Arrays with Integrated Lipid-Sealed Femtolitre Chambers for Simultaneous Electrical and Optical Detection of Membrane Protein Activity","published":"2026-04-01","authors":["S. Kojima","S. Rawat","M. Sanchez Miranda","J. G. Gluschke","H. Noji","L. K. Lee","A. P. Micolich"],"categories":["cond-mat.soft","cond-mat.mes-hall","cond-mat.mtrl-sci","physics.bio-ph"],"abstract":"We report a scalable method for fabricating arrays of fifty-two ion-sensitive PEDOT:PSS organic electrochemical transistors (OECTs) on glass coverslips, each incorporating an integrated fluoropolymer microwell sealed with a lipid bilayer for simultaneous electrical and fluorescence microscopy studies of membrane proteins. The architecture addresses a key limitation of existing OECT arrays by providing every transistor with an independent fluid reservoir sealed by its own isolated segment of lipid bilayer, thereby confining membrane protein diffusion to a defined sensing region. Microwells containing a dye-labelled $50$~mM KCl solution were sealed with lipid bilayers and overlaid with a dye-free $100$~mM KCl solution. Following addition of $α$-hemolysin, formation of heptameric pores enabled K$^{+}$ ions to diffuse into the microwells and dye molecules to diffuse out, producing concurrent decreases in transistor conductance and fluorescence intensity. This integrated platform combines electrical and optical readout within independently addressable sensing sites and provides a versatile, scalable foundation for larger transistor arrays and the investigation of diverse membrane proteins reconstituted into lipid bilayers.","problem":"The architecture addresses a key limitation of existing OECT arrays by providing every transistor with an independent fluid reservoir sealed by its own isolated segment of lipid bilayer, thereby confining membrane protein diffusion to a defined sensing region.","method":"We report a scalable method for fabricating arrays of fifty-two ion-sensitive PEDOT:PSS organic electrochemical transistors (OECTs) on glass coverslips, each incorporating an integrated fluoropolymer microwell sealed with a lipid bilayer for simultaneous electrical and fluorescence microscopy studies of membrane proteins.","result":"This integrated platform combines electrical and optical readout within independently addressable sensing sites and provides a versatile, scalable foundation for larger transistor arrays and the investigation of diverse membrane proteins reconstituted into lipid bilayers."},{"arxivId":"2603.20954","title":"SOMA: A Single-Material Organic Multivibrator Adaptive Neuron for Fully Integrated PEDOT:PSS Neuromorphic Systems","published":"2026-03-21","authors":["Nikita Prudnikov","Yeohoon Yoon","Hans Kleemann"],"categories":["physics.app-ph"],"abstract":"Neuromorphic electronics and spiking neural networks (SNNs) offer energy-efficient data processing, essential for real-time and edge-computing applications. In particular, interfacing and processing biological signals require devices that combine electronic performance with ionic sensitivity, which are capabilities uniquely provided by organic electrochemical transistors (OECTs). However, realizing a simple, fully integrated OECT-based neuron with rich dynamics and adaptability remains challenging. Most reported implementations rely on current-driven operation, which complicates large-scale integration and neuron-neuron coupling due to the need for precise matching of operating currents and bias voltages. Here we present a voltage-driven neuron circuit based on a multivibrator oscillator architecture, entirely fabricated from poly(3,4-ethylenedioxythiophene):polystyrene sulfonate (PEDOT:PSS). The neuron exhibits tunable adaptability through an additional control input, enabling switching between burst latency and length encoding modes. We further demonstrate a hardware-implemented two-neuron unit consisting of an inhibitory and a readout neuron, where readout activity is suppressed depending on the relative timing of the inhibitory input. Finally, we demonstrate that the fabrication process is compatible with polymer dendrite growth, enabling on-chip integration of synaptic elements on the same substrate. Owing to its structural simplicity and compatibility with a single, available material, this approach offers a scalable and accessible route toward integrated OECT-based SNNs.","problem":"However, realizing a simple, fully integrated OECT-based neuron with rich dynamics and adaptability remains challenging.","method":"Here we present a voltage-driven neuron circuit based on a multivibrator oscillator architecture, entirely fabricated from poly(3,4-ethylenedioxythiophene):polystyrene sulfonate (PEDOT:PSS).","result":"The neuron exhibits tunable adaptability through an additional control input, enabling switching between burst latency and length encoding modes."},{"arxivId":"2412.07921","title":"Electron-Ion Coupling Breaks Energy Symmetry in Bistable Organic Electrochemical Transistors","published":"2024-12-10","authors":["Lukas M. Bongartz","Garrett LeCroy","Tyler J. Quill","Nicholas Siemons","Gerwin Dijk","Adam Marks","Christina Cheng","Hans Kleemann","Karl Leo","Alberto Salleo"],"categories":["cond-mat.mtrl-sci","cond-mat.dis-nn","physics.app-ph"],"abstract":"Organic electrochemical transistors are extensively studied for applications ranging from bioelectronics to analog and neuromorphic computing. Despite significant advances, the fundamental interactions between the polymer semiconductor channel and the electrolyte, which critically determine the device performance, remain underexplored. Here, we examine the coupling between the benchmark semiconductor PEDOT:PSS and an ionic liquid to explain the bistable and non-volatile behavior observed in OECTs. Using X-ray scattering and spectroscopy techniques, we demonstrate how the electrolyte modifies the channel composition, enhances molecular order, and reshapes the energetic landscape. Notably, the observed bistability arises from asymmetric and path-dependent energetics during doping and dedoping, resulting in two distinct paths, driven by a direct interaction between the electronic and ionic charge carriers. These findings highlight the electrolyte's role in tuning charge carrier dynamics, positioning it as a powerful yet underutilized lever for enabling novel device functionalities.","problem":"Despite significant advances, the fundamental interactions between the polymer semiconductor channel and the electrolyte, which critically determine the device performance, remain underexplored.","method":"Here, we examine the coupling between the benchmark semiconductor PEDOT:PSS and an ionic liquid to explain the bistable and non-volatile behavior observed in OECTs.","result":"Notably, the observed bistability arises from asymmetric and path-dependent energetics during doping and dedoping, resulting in two distinct paths, driven by a direct interaction between the electronic and ionic charge carriers."},{"arxivId":"2408.02648","title":"Ionic-electronic transistors small signal AC admittance: Theory and experiment","published":"2024-08-05","authors":["Juan Bisquert","Scott T. Keene"],"categories":["cond-mat.mtrl-sci"],"abstract":"The transient behaviour of organic electrochemical transistors (OECT) is complex due to mixed ionic-electronic properties that play a central role in bioelectronics, sensing and neuromorphic applications. We investigate the impedance response of ion-controlled transistors using a model that combines electronic motion along the channel and vertical ion diffusion by insertion from the electrolyte, depending on the chemical capacitance, the diffusion coefficient of ions, the electronic transit time, and the series impedance components due to the electrolyte and its interfaces. Based on transport and charge conservation equations, we show that the vertical impedance produces a standard result of diffusion in intercalation systems, while the transversal impedance (drain current vs gate voltage) contains the electronic parameters of hole accumulation and transport along the channel. We establish the spectral shapes of drain and gate currents and the complex admittance spectra by reference to equivalent circuit models for the vertical and transversal impedances, that describe well the measurements of a PEDOT:PSS OECT. We obtain new insights to the determination of mobility by the relationship between drain and gate currents.","problem":"The transient behaviour of organic electrochemical transistors (OECT) is complex due to mixed ionic-electronic properties that play a central role in bioelectronics, sensing and neuromorphic applications.","method":"We investigate the impedance response of ion-controlled transistors using a model that combines electronic motion along the channel and vertical ion diffusion by insertion from the electrolyte, depending on the chemical capacitance, the diffusion coefficient of ions, the electronic transit time, and the series impedance components due to the electrolyte and its interfaces.","result":"We obtain new insights to the determination of mobility by the relationship between drain and gate currents."},{"arxivId":"2301.04356","title":"Threshold Voltage Control in Dual-Gate Organic Electrochemical Transistors","published":"2023-01-11","authors":["Hsin Tseng","Anton Weissbach","Juzef Kucinski","Ali Solgi","Rakesh Nair","Lukas M Bongartz","Giuseppe Ciccone","Matteo Cucchi","Karl Leo","Hans Kleemann"],"categories":["physics.app-ph","cond-mat.soft"],"abstract":"Organic electrochemical transistors (OECTs) based on Poly(3,4-ethylenedioxythiophene):poly(styrene sulfonic acid) (PEDOT:PSS) are a benchmark system in organic bioelectronics. In particular, the superior mechanical properties and the ionic-electronic transduction yield excellent potential for the field of implantable or wearable sensing technology. However, depletion-mode operation PEDOT:PSS-based OECTs cause high static power dissipation in electronic circuits, limiting their application in electronic systems. Hence, having control over the threshold voltage is of utmost technological importance. Here we demonstrate PEDOT:PSS-based dual-gate OECTs with solid-state electrolyte where the threshold voltage is seamlessly adjustable during operation. We show that the degree of threshold voltage tuning linearly depends on the gate capacitance, which is a straightforward approach for circuit designers to adjust the threshold voltage only by the device dimensions. The PEDOT:PSS-based dual-gate OECTs show excellent device performance and can be pushed to accumulation-mode operation, resulting in a simplified and relaxed design of complementary inverters.","problem":"However, depletion-mode operation PEDOT:PSS-based OECTs cause high static power dissipation in electronic circuits, limiting their application in electronic systems.","method":"Here we demonstrate PEDOT:PSS-based dual-gate OECTs with solid-state electrolyte where the threshold voltage is seamlessly adjustable during operation.","result":"The PEDOT:PSS-based dual-gate OECTs show excellent device performance and can be pushed to accumulation-mode operation, resulting in a simplified and relaxed design of complementary inverters."},{"arxivId":"2108.13218","title":"Bio-inspired adaptive sensing through electropolymerization of organic electrochemical transistors","published":"2021-08-30","authors":["Mahdi Ghazal","Michel Daher Mansour","Corentin Scholaert","Thomas Dargent","Yannick Coffinier","Sebastien Pecqueur","Fabien Alibart"],"categories":["eess.SP","cond-mat.mtrl-sci"],"abstract":"Organic Electrochemical Transistors are considered today as a key technology to interact with biological medium through their intrinsic ionic-electronic coupling. In this paper, we show how this coupling can be finely tuned (in operando) post-microfabrication via electropolymerization technique. This strategy exploits the concept of adaptive sensing where both transconductance and impedance are tunable and can be modified on-demand to match different sensing requirements. Material investigation through Raman spectroscopy, atomic force microscopy and scanning electron microscopy reveals that electropolymerization can lead to a fine control of PEDOT microdomains organization, which directly affect the iono-electronic properties of OECTs. We further highlight how volumetric capacitance and effective mobility of PEDOT:PSS influence distinctively the transconductance and impedance of OECTs. This approach shows to improve the transconductance by 150% while reducing their variability by 60% in comparison with standard spin-coated OECTs. Finally, we show how to the technique can influence voltage spike rate hardware classificationwith direct interest in bio-signals sorting applications.","problem":"Organic Electrochemical Transistors are considered today as a key technology to interact with biological medium through their intrinsic ionic-electronic coupling.","method":"In this paper, we show how this coupling can be finely tuned (in operando) post-microfabrication via electropolymerization technique.","result":"This approach shows to improve the transconductance by 150% while reducing their variability by 60% in comparison with standard spin-coated OECTs."},{"arxivId":"2107.05807","title":"Dendritic organic electrochemical transistors grown by electropolymerization for 3D neuromorphic engineering","published":"2021-07-13","authors":["Kamila Janzakova","Mahdi Ghazal","Ankush Kumar","Yannick Coffinier","Sébastien Pecqueur","Fabien Alibart"],"categories":["cond-mat.dis-nn","cond-mat.mtrl-sci","cs.ET","physics.app-ph","q-bio.NC"],"abstract":"One of the major limitation of standard top-down technologies used in today's neuromorphic engineering is their inability to map the 3D nature of biological brains. Here, we show how bipolar electropolymerization can be used to engineer 3D networks of PEDOT:PSS dendritic fibers. By controlling the growth conditions of the electropolymerized material, we investigate how dendritic fibers can reproduce structural plasticity by creating structures of controllable shape. We demonstrate gradual topologies evolution in a multi-electrode configuration. We conduct a detail electrical characterization of the PEDOT:PSS dendrites through DC and impedance spectroscopy measurements and we show how organic electrochemical transistors (OECT) can be realized with these structures. These measurements reveal that quasi-static and transient response of OECTs can be adjust by controlling dendrites' morphologies. The unique properties of organic dendrites are used to demonstrate short-term, long-term and structural plasticity, which are essential features required for future neuromorphic hardware development.","problem":"One of the major limitation of standard top-down technologies used in today's neuromorphic engineering is their inability to map the 3D nature of biological brains.","method":"Here, we show how bipolar electropolymerization can be used to engineer 3D networks of PEDOT:PSS dendritic fibers.","result":"The unique properties of organic dendrites are used to demonstrate short-term, long-term and structural plasticity, which are essential features required for future neuromorphic hardware development."},{"arxivId":"1803.10255","title":"Cation Discrimination in Organic Electrochemical Transistors by Dual Frequency Sensing","published":"2018-03-27","authors":["Sebastien Pecqueur","David Guerin","Dominique Vuillaume","Fabien Alibart"],"categories":["physics.app-ph","cond-mat.mes-hall","cond-mat.mtrl-sci"],"abstract":"In this work, we propose a strategy to sense quantitatively and specifically cations, out of a single organic electrochemical transistor (OECT) device exposed to an electrolyte. From the systematic study of six different chloride salts over 12 different concentrations, we demonstrate that the impedance of the OECT device is governed by either the channel dedoping at low frequency and the electrolyte gate capacitive coupling at high frequency. Specific cationic signatures, which originates from the different impact of the cations behavior on the poly(3,4-ethylenedioxythiophene):poly(styrenesulfonate) (PEDOT:PSS) polymer and their conductivity in water, allow their discrimination at the same molar concentrations. Dynamic analysis of the device impedance at different frequencies could allow the identification of specific ionic flows which could be of a great use in bioelectronics to further interpret complex mechanisms in biological media such as in the brain.","problem":"In this work, we propose a strategy to sense quantitatively and specifically cations, out of a single organic electrochemical transistor (OECT) device exposed to an electrolyte.","method":"From the systematic study of six different chloride salts over 12 different concentrations, we demonstrate that the impedance of the OECT device is governed by either the channel dedoping at low frequency and the electrolyte gate capacitive coupling at high frequency.","result":"Specific cationic signatures, which originates from the different impact of the cations behavior on the poly(3,4-ethylenedioxythiophene):poly(styrenesulfonate) (PEDOT:PSS) polymer and their conductivity in water, allow their discrimination at the same molar concentrations."},{"arxivId":"1707.08158","title":"Concentric-electrode organic electrochemical transistors: case study for selective hydrazine sensing","published":"2017-07-22","authors":["S Pecqueur","S Lenfant","D Guerin","F Alibart","D Vuillaume"],"categories":["physics.app-ph","cond-mat.mes-hall"],"abstract":"We report on hydrazine-sensing organic electrochemical transistors (OECTs) with a design consisting in concentric annular electrodes. The design engineering of these OECTs was motivated by the great potential of using OECT sensing arrays in fields such as bioelectronics. In this work, PEDOT:PSS-based OECTs have been studied as aqueous sensors, specifically sensitive to the lethal hydrazine molecule. These amperometric sensors have many relevant features for the development of hydrazine sensors, such as a sensitivity down to 10-5 M of hydrazine in water, an order of magnitude higher selectivity for hydrazine than for 9 other water soluble common analytes, the capability to recover entirely its base signal after water flushing and a very low voltage operation. The specificity for hydrazine to be sensed by our OECTs is caused by its catalytic oxidation at the gate electrode and enables increasing the output current modulation of the devices. This has permitted the device-geometry study of the whole series of 80 micrometric OECT devices with sub-20-nm PEDOT:PSS layers, channel lengths down to 1um and a specific device geometry of coplanar and concentric electrodes. The numerous geometries unravel new aspects of the OECT mechanisms governing the electrochemical sensing behaviours of the device, more particularly the effect of the contacts which are inherent at the micro-scale. By lowering the device cross-talking, micrometric gate-integrated radial OECTs shall contribute to the diminishing of the readout invasiveness and therefore promotes further the development of OECT biosensors.","problem":"The design engineering of these OECTs was motivated by the great potential of using OECT sensing arrays in fields such as bioelectronics.","method":"We report on hydrazine-sensing organic electrochemical transistors (OECTs) with a design consisting in concentric annular electrodes.","result":"These amperometric sensors have many relevant features for the development of hydrazine sensors, such as a sensitivity down to 10-5 M of hydrazine in water, an order of magnitude higher selectivity for hydrazine than for 9 other water soluble common analytes, the capability to recover entirely its base signal after water flushing and a very low voltage operation."}];
+
 var store={
   get:function(k,d){try{var v=localStorage.getItem("semi-"+k);return v?JSON.parse(v):d;}catch(e){return this.mem&&k in this.mem?this.mem[k]:d;}},
   set:function(k,v){try{localStorage.setItem("semi-"+k,JSON.stringify(v));}catch(e){this.mem=this.mem||{};this.mem[k]=v;}}
@@ -541,7 +626,9 @@ var state={
   quizAnswers:store.get("quizAnswers",[]), quizDone:store.get("quizDone",false),
   notify:(function(){var v=store.get("notify",{morning:false,afternoon:false})||{};
     return {morning:!!v.morning,afternoon:!!v.afternoon};})(),
-  notifyMsg:""
+  notifyMsg:"",
+  showPapers:false, paperFilter:"all", paperIndex:0, paperAbstractOpen:false,
+  paperLiked:store.get("paperLiked",[]), paperSaved:store.get("paperSaved",[])
 };
 
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
@@ -561,6 +648,11 @@ var ICONS={
  x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>',
  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>',
+ fileText:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>',
+ heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>',
+ heartFill:'<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>',
+ chevDown:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>',
+ chevUp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>',
  ext:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>'
 };
 var TABS=[["deep","깊게 읽기"],["briefing","브리핑"],["concepts","개념 사전"],["archive","아카이브"],["learning","내 학습"]];
@@ -1203,9 +1295,117 @@ function renderSheet(){
     +"</div></div>";
 }
 
+/* 핵심 숫자에 단위까지 하이라이트 (30 mS, 13 ms, 0.05 V, 150% …) */
+var PAPER_NUMBER_RE=/(\+?\d[\d,]*(?:\.\d+)?(?:-\d+)?\s?(?:mS|ms|µs|us|V|mV|%|mM|M|um|µm|nm|3D|2D)\b|\b\d{2,}\b)/g;
+function highlightNumbers(text){
+  return text.split(PAPER_NUMBER_RE).map(function(part,i){
+    return i%2===1?'<mark class="paper-num">'+esc(part)+"</mark>":esc(part);
+  }).join("");
+}
+function formatPaperDate(ds){
+  var p=ds.split("-").map(Number);
+  var months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  return months[p[1]-1]+" "+p[2]+", "+p[0];
+}
+function visiblePapers(){
+  return state.paperFilter==="saved"
+    ? PAPERS.filter(function(p){return has(state.paperSaved,p.arxivId);})
+    : PAPERS;
+}
+function paperBlock(label,text){
+  return '<section class="paper-block"><h3 class="eyebrow">'+label+"</h3><p>"
+    +highlightNumbers(text)+"</p></section>";
+}
+function paperCard(paper){
+  var liked=has(state.paperLiked,paper.arxivId), saved=has(state.paperSaved,paper.arxivId);
+  var links=[["arXiv Abstract","https://arxiv.org/abs/"+paper.arxivId],
+             ["PDF","https://arxiv.org/pdf/"+paper.arxivId],
+             ["HTML","https://arxiv.org/html/"+paper.arxivId]];
+  return '<article class="paper-card">'
+    +'<p class="paper-meta">'+esc(paper.categories.join(" · "))
+    +'<span> — '+formatPaperDate(paper.published)+"</span></p>"
+    +'<h2 class="paper-title">'+esc(paper.title)+"</h2>"
+    +'<p class="paper-authors">'+esc(paper.authors.join(", "))+"</p>"
+    +'<p class="paper-arxiv">arXiv:'+esc(paper.arxivId)+"</p>"
+    +'<div class="paper-blocks">'
+    +paperBlock("Problem",paper.problem)
+    +paperBlock("Method",paper.method)
+    +paperBlock("Result",paper.result)
+    +"</div>"
+    +'<p class="paper-note">Problem / Method / Result are quoted verbatim from the abstract.</p>'
+    +'<button type="button" class="paper-abstract-btn" data-action="paper-abstract" aria-expanded="'
+    +state.paperAbstractOpen+'">'+(state.paperAbstractOpen?"Hide full abstract":"Read full abstract")
+    +ICONS.chevDown+"</button>"
+    +(state.paperAbstractOpen
+      ?'<p class="paper-abstract">'+highlightNumbers(paper.abstract)+"</p>":"")
+    +'<div class="paper-links">'
+    +links.map(function(l){
+        return '<a href="'+l[1]+'" target="_blank" rel="noreferrer">'+l[0]+" "+ICONS.ext+"</a>";
+      }).join("")
+    +"</div>"
+    +'<div class="paper-actions">'
+    +'<button type="button" class="paper-action'+(liked?" liked":"")+'" data-action="paper-like" data-id="'
+    +paper.arxivId+'" aria-pressed="'+liked+'" aria-label="'+(liked?"Unlike this paper":"Like this paper")+'">'
+    +(liked?ICONS.heartFill:ICONS.heart)+(liked?"Liked":"Like")+"</button>"
+    +'<button type="button" class="paper-action'+(saved?" saved":"")+'" data-action="paper-save" data-id="'
+    +paper.arxivId+'" aria-pressed="'+saved+'" aria-label="'
+    +(saved?"Remove this paper from library":"Save this paper to library")+'">'
+    +(saved?ICONS.bookmarkFill:ICONS.bookmark)+(saved?"Saved":"Save")+"</button>"
+    +"</div></article>";
+}
+function papersView(){
+  var visible=visiblePapers();
+  var idx=Math.min(state.paperIndex,Math.max(visible.length-1,0));
+  var paper=visible[idx];
+  var filters=[["all","All papers"],["saved","Library · Saved ("+state.paperSaved.length+")"]];
+  var html='<div class="paper-top">'
+    +'<button type="button" class="paper-back" data-action="paper-back" aria-label="Back to news">'
+    +ICONS.back+"News</button>"
+    +'<span class="paper-counter" aria-live="polite">'
+    +(visible.length>0?"Paper "+(idx+1)+" of "+visible.length:"No papers")+"</span></div>"
+    +'<p class="eyebrow paper-eyebrow">PaperScroll</p>'
+    +'<h1 class="paper-h1">Papers</h1>'
+    +'<div class="paper-topic-row"><span class="paper-topic">Topic: '+esc(PAPER_TOPIC)+"</span>"
+    +'<span class="paper-topic-note">Topic can be changed later — tell me the new topic in Busan.</span></div>'
+    +'<p class="paper-guide">One paper at a time. Swipe up or down, use the arrow buttons, or press '
+    +"the up / down keys.</p>"
+    +'<div class="paper-filters" role="group" aria-label="Paper filter">'
+    +filters.map(function(f){
+        return '<button type="button" class="paper-filter'+(state.paperFilter===f[0]?" sel":"")
+          +'" data-action="paper-filter" data-id="'+f[0]+'" aria-pressed="'
+          +(state.paperFilter===f[0])+'">'+f[1]+"</button>";
+      }).join("")
+    +"</div>";
+  if(paper) html+=paperCard(paper);
+  else html+='<div class="paper-empty"><p class="t">No saved papers yet</p>'
+    +'<p class="d">Tap Save on a paper and it will show up here in your library.</p>'
+    +'<button type="button" class="paper-browse" data-action="paper-filter" data-id="all">'
+    +"Browse all papers</button></div>";
+  if(visible.length>0){
+    html+='<div class="paper-nav">'
+      +'<button type="button" class="paper-nav-btn" data-action="paper-prev" aria-label="Previous paper"'
+      +(idx===0?" disabled":"")+">"+ICONS.chevUp+"Previous</button>"
+      +'<div class="paper-dots" aria-hidden="true">'
+      +visible.map(function(p,i){return '<span'+(i===idx?' class="on"':"")+"></span>";}).join("")
+      +"</div>"
+      +'<button type="button" class="paper-nav-btn next" data-action="paper-next" aria-label="Next paper"'
+      +(idx>=visible.length-1?" disabled":"")+">Next "+ICONS.chevDown+"</button></div>";
+  }
+  html+='<p class="paper-credit">Inspired by PaperScroll (github.com/yanggoumao2/paperscroll) — an English, '
+    +"static feed version built into this site.</p>";
+  return html;
+}
+function goPaper(delta){
+  var len=visiblePapers().length;
+  var next=Math.min(Math.max(state.paperIndex+delta,0),Math.max(len-1,0));
+  if(next===state.paperIndex) return;
+  state.paperIndex=next; state.paperAbstractOpen=false; render();
+}
+
 function render(keepScroll){
   var app=document.getElementById("app"), html;
-  if(state.deepId!=null) html=deepArticle(newsMap[state.deepId]);
+  if(state.showPapers) html=papersView();
+  else if(state.deepId!=null) html=deepArticle(newsMap[state.deepId]);
   else if(state.detailId!=null) html=newsDetail(newsMap[state.detailId]);
   else if(state.tab==="deep") html=deepList();
   else if(state.tab==="briefing") html=briefing();
@@ -1214,10 +1414,15 @@ function render(keepScroll){
   else html=learningTab();
   app.innerHTML=html;
   document.getElementById("tabbar").innerHTML=TABS.map(function(t){
-    var sel=state.tab===t[0] && state.deepId==null && state.detailId==null
-      || (t[0]==="deep"&&state.deepId!=null) || (t[0]==="briefing"&&state.detailId!=null);
+    var sel=!state.showPapers && (state.tab===t[0] && state.deepId==null && state.detailId==null
+      || (t[0]==="deep"&&state.deepId!=null) || (t[0]==="briefing"&&state.detailId!=null));
     return '<button type="button" class="tab'+(sel?" sel":"")+'" data-action="tab" data-id="'+t[0]+'" aria-pressed="'+!!sel+'">'+ICONS[t[0]]+"<span>"+t[1]+"</span></button>";
   }).join("");
+  var pt=document.getElementById("papers-toggle");
+  pt.className="papers-btn"+(state.showPapers?" on":"");
+  pt.setAttribute("aria-label",state.showPapers?"Back to news":"Open Papers");
+  pt.setAttribute("aria-pressed",String(state.showPapers));
+  pt.innerHTML=state.showPapers?ICONS.back+"News":ICONS.fileText+"Papers";
   renderSheet();
   if(!keepScroll) window.scrollTo(0,0);
 }
@@ -1225,7 +1430,23 @@ function render(keepScroll){
 document.addEventListener("click",function(e){
   var el=e.target.closest("[data-action]"); if(!el) return;
   var act=el.getAttribute("data-action"), id=el.getAttribute("data-id");
-  if(act==="tab"){state.tab=id;state.deepId=null;state.detailId=null;if(id==="deep")state.deepDay="today";render();}
+  if(act==="papers-toggle"){state.showPapers=!state.showPapers;state.sheet=null;render();}
+  else if(act==="paper-back"){state.showPapers=false;render();}
+  else if(act==="paper-filter"){state.paperFilter=id;state.paperIndex=0;state.paperAbstractOpen=false;render();}
+  else if(act==="paper-prev"){goPaper(-1);}
+  else if(act==="paper-next"){goPaper(1);}
+  else if(act==="paper-abstract"){state.paperAbstractOpen=!state.paperAbstractOpen;render(true);}
+  else if(act==="paper-like"||act==="paper-save"){
+    var key=act==="paper-like"?"paperLiked":"paperSaved";
+    state[key]=has(state[key],id)?state[key].filter(function(x){return x!==id;}):state[key].concat(id);
+    store.set(key,state[key]);
+    if(act==="paper-save"&&state.paperFilter==="saved"){
+      state.paperIndex=Math.min(state.paperIndex,Math.max(visiblePapers().length-1,0));
+      state.paperAbstractOpen=false;
+    }
+    render(true);
+  }
+  else if(act==="tab"){state.showPapers=false;state.tab=id;state.deepId=null;state.detailId=null;if(id==="deep")state.deepDay="today";render();}
   else if(act==="deep-day"){state.deepDay=id;state.deepId=null;state.detailId=null;render();}
   else if(act==="open-deep"){state.deepId=+id;state.detailId=null;state.tab="deep";state.sheet=null;render();}
   else if(act==="open-news"){var on=newsMap[+id];
@@ -1295,7 +1516,28 @@ function rerenderKeepFocus(inputId){
 }
 document.addEventListener("keydown",function(e){
   if(e.key==="Escape"&&state.sheet){state.sheet=null;renderSheet();}
+  if(state.showPapers&&e.key==="ArrowDown"){e.preventDefault();goPaper(1);}
+  if(state.showPapers&&e.key==="ArrowUp"){e.preventDefault();goPaper(-1);}
 });
+/* Papers 스와이프: 카드 스크롤이 가로채이지 않게 스크롤 경계에서만 이동한다. */
+var paperTouchY=null, paperTouchEdge=null;
+document.addEventListener("touchstart",function(e){
+  if(!state.showPapers) return;
+  paperTouchY=e.touches[0]?e.touches[0].clientY:null;
+  var doc=document.documentElement;
+  var atTop=window.scrollY<=2;
+  var atBottom=window.scrollY+window.innerHeight>=doc.scrollHeight-2;
+  paperTouchEdge=atTop?"top":atBottom?"bottom":null;
+  if(atTop&&atBottom) paperTouchEdge="bottom";
+},{passive:true});
+document.addEventListener("touchend",function(e){
+  if(!state.showPapers||paperTouchY==null) return;
+  var endY=e.changedTouches[0]?e.changedTouches[0].clientY:paperTouchY;
+  var dy=paperTouchY-endY, edge=paperTouchEdge;
+  paperTouchY=null; paperTouchEdge=null;
+  if(dy>80&&edge==="bottom") goPaper(1);
+  else if(dy<-80&&edge==="top") goPaper(-1);
+},{passive:true});
 /* 켜 둔 알림은 권한이 유지될 때만 다시 예약하고, 권한이 없으면 꺼짐으로 되돌립니다. */
 if((state.notify.morning||state.notify.afternoon)&&notifyPermission()!=="granted"){
   state.notify={morning:false,afternoon:false}; store.set("notify",state.notify);
