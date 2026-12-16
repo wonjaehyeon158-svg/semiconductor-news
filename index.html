@@ -79,10 +79,10 @@ h1,h2,.deep-title,.concept-name,.overview-title,.yday-item-title,.direct-title{w
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.97);
   border-top:1px solid var(--border);
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-.tabbar-in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);padding:6px 8px}
+.tabbar-in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);padding:6px 4px}
 .tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px 6px;margin:0 2px;
-  border-radius:999px;font-size:12px;font-weight:700;color:var(--dim);min-height:54px}
-.tab svg{width:22px;height:22px}
+  border-radius:999px;font-size:11.5px;font-weight:700;color:var(--dim);min-height:54px;letter-spacing:-.02em;white-space:nowrap}
+.tab svg{width:21px;height:21px}
 .tab.sel{color:var(--accent);background:var(--accent-soft)}
 /* deep article */
 .back{display:inline-flex;align-items:center;gap:2px;font-weight:800;font-size:15.5px;color:var(--accent);
@@ -342,6 +342,104 @@ details.answer p{padding-bottom:14px}
   .overview-stats{grid-template-columns:repeat(2,1fr)}
   .notify-row{grid-template-columns:72px 1fr auto;gap:10px}
 }
+
+/* 연결 지도 (옵시디언 그래프) */
+.map-controls{margin-top:18px;background:var(--surface);border:1px solid var(--border);
+  border-radius:20px;padding:16px;box-shadow:var(--shadow)}
+.map-range{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--section);
+  border-radius:999px;padding:5px}
+.map-range button{min-height:42px;border-radius:999px;font-weight:800;font-size:14.5px;color:var(--dim)}
+.map-range button.sel{background:var(--accent);color:#fff;box-shadow:var(--shadow)}
+.map-range button:disabled{opacity:.45;cursor:default}
+.map-field-label{display:block;font-size:12.5px;font-weight:800;color:var(--dim);margin:16px 0 7px}
+.map-select{width:100%;min-height:48px;border:1px solid var(--border);border-radius:14px;
+  background:var(--surface);color:var(--text);font:inherit;font-size:15px;font-weight:700;
+  padding:10px 40px 10px 14px}
+.map-select:focus-visible{outline:2.5px solid var(--coral);outline-offset:2px}
+.map-note{color:var(--dim);font-size:13px;line-height:1.6;margin:8px 0 0}
+.map-controls .search{margin-top:14px;box-shadow:none}
+.map-results{margin-top:8px}
+.map-result{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;
+  padding:12px 2px;border-top:1px solid var(--border);min-height:48px;border-radius:4px}
+.map-result:active{background:var(--section)}
+.map-result-main{flex:1;min-width:0}
+.map-result-title{display:block;font-size:15px;font-weight:800;line-height:1.5;word-break:keep-all}
+.map-legend{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.map-legend-item{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:6px 12px;
+  border-radius:999px;border:1px solid var(--border);background:var(--surface);
+  font-size:13px;font-weight:800;color:var(--text)}
+.map-legend-item .dot{width:11px;height:11px;border-radius:999px;flex:none}
+.map-legend-item .cnt{font-family:var(--mono);font-size:11.5px;color:var(--dim);font-weight:500}
+.map-legend-item.off{opacity:.42;color:var(--dim)}
+.map-legend-item.off .dot{background:var(--border)!important}
+.map-line-key{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;color:var(--dim);
+  font-size:13px;font-weight:700;line-height:1.5}
+.map-line-key span{display:inline-flex;align-items:center;gap:8px}
+.map-line-sample{display:inline-block;width:34px;border-top:3px solid var(--accent);border-radius:99px}
+.map-line-sample.dashed{border-top:2px dashed #9A8F7A}
+.map-stage{position:relative;margin-top:14px;height:560px;border:1px solid var(--border);
+  border-radius:20px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow);
+  background-image:radial-gradient(circle,#E9E1D2 1.1px,transparent 1.2px);
+  background-size:22px 22px;touch-action:none;cursor:grab}
+.map-stage:active{cursor:grabbing}
+.map-stage svg{display:block;width:100%;height:100%}
+.map-stats{position:absolute;left:12px;top:12px;z-index:3;background:rgba(255,255,255,.94);
+  border:1px solid var(--border);border-radius:999px;padding:6px 12px;
+  font-family:var(--mono);font-size:11.5px;font-weight:700;color:var(--accent);
+  pointer-events:none;max-width:calc(100% - 84px);line-height:1.45}
+.map-zoom{position:absolute;right:12px;top:12px;z-index:3;display:flex;flex-direction:column;gap:7px}
+.map-zoom button{width:42px;height:42px;min-height:42px;border-radius:999px;background:rgba(255,255,255,.96);
+  border:1px solid var(--border);box-shadow:var(--shadow);color:var(--accent);
+  font-size:19px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.map-zoom button.fit{font-size:11.5px}
+.map-zoom .zoom-pct{text-align:center;font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--dim)}
+.map-edge{vector-effect:non-scaling-stroke;pointer-events:none;transition:opacity .15s ease}
+.map-edge.direct{stroke:var(--accent);stroke-width:2.2;opacity:.42}
+.map-edge.thread{stroke:#9A8F7A;stroke-width:1.4;stroke-dasharray:5 5;opacity:.5}
+.map-edge.hl{opacity:1}
+.map-edge.direct.hl{stroke:var(--coral);stroke-width:3.4;marker-end:url(#map-arrow)}
+.map-edge.thread.hl{stroke:var(--accent);stroke-width:2.4}
+.map-edge.dim{opacity:.05}
+.map-node{cursor:pointer;transition:opacity .15s ease}
+.map-node circle.hit{fill:transparent;pointer-events:all}
+.map-node circle.body{stroke:#fff;stroke-width:2.4;vector-effect:non-scaling-stroke;pointer-events:none}
+.map-node circle.halo{fill:none;stroke:var(--coral);stroke-width:2.4;stroke-dasharray:5 4;
+  vector-effect:non-scaling-stroke}
+.map-node.dim{opacity:.14}
+.map-node.search-dim{opacity:.22}
+.map-node:focus{outline:none}
+.map-node:focus-visible circle.body{stroke:var(--coral);stroke-width:3.4}
+.map-label{fill:var(--text);font-weight:700;text-anchor:middle;pointer-events:none;
+  font-size:calc(13px/var(--map-k,.5));
+  paint-order:stroke;stroke:rgba(250,247,240,.92);stroke-width:5px;stroke-linejoin:round;opacity:0}
+.map-label.always{opacity:.92}
+.map-stage[data-zoom="mid"] .map-label.hub{opacity:.85}
+.map-stage[data-zoom="high"] .map-label{opacity:.88}
+.map-date{fill:var(--accent);font-family:var(--mono);font-weight:700;text-anchor:middle;
+  font-size:calc(11px/var(--map-k,.5));
+  pointer-events:none;paint-order:stroke;stroke:rgba(250,247,240,.92);stroke-width:5px}
+.map-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  padding:32px;text-align:center;color:var(--dim);font-weight:800;line-height:1.65}
+.map-detail{margin-top:14px}
+.map-detail h2{font-size:20px;line-height:1.45;word-break:keep-all}
+.map-detail-actions{display:flex;gap:8px;margin-top:16px}
+.map-detail-actions>*{flex:1;display:flex;align-items:center;justify-content:center;min-height:50px;
+  border-radius:999px;font-weight:800;font-size:15px}
+.map-open-deep{background:var(--cta);color:#fff}
+.map-clear-sel{background:var(--section);color:var(--accent);border:1px solid var(--border)}
+.map-conn-head{font-size:16px;font-weight:800;margin:24px 0 2px}
+.map-conn{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;
+  padding:15px 2px;border-top:1px solid var(--border);min-height:48px;border-radius:4px}
+.map-conn:active{background:var(--section)}
+.map-conn-main{flex:1;min-width:0}
+.map-conn-title{display:block;font-size:15.5px;font-weight:800;line-height:1.5;word-break:keep-all}
+.map-conn-reason{display:block;color:var(--dim);font-size:14px;line-height:1.65;margin-top:5px}
+.map-thread-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.map-thread-btn{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:8px 14px;
+  border-radius:999px;background:var(--accent-soft);color:var(--accent);
+  font-size:13.5px;font-weight:800;text-align:left;line-height:1.45}
+@media(max-width:380px){.map-stage{height:520px}}
+@media(prefers-reduced-motion:reduce){.map-edge,.map-node{transition:none}}
 /* 상단 바 + Papers (PaperScroll 영어 논문 피드) */
 .topbar{position:sticky;top:0;z-index:20;background:rgba(250,247,240,.95);
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
@@ -791,7 +889,9 @@ var state={
     return {morning:!!v.morning,afternoon:!!v.afternoon};})(),
   notifyMsg:"",
   showPapers:false, paperFilter:"all", paperIndex:0, paperAbstractOpen:false,
-  paperLiked:store.get("paperLiked",[]), paperSaved:store.get("paperSaved",[])
+  paperLiked:store.get("paperLiked",[]), paperSaved:store.get("paperSaved",[]),
+  mapRange:"7", mapThread:"", mapHiddenCats:[], mapQ:"", mapSelected:null,
+  mapReturn:false, mapScrollY:0, mapView:null, mapViewKey:""
 };
 
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
@@ -802,6 +902,7 @@ function has(arr,v){return arr.indexOf(v)>=0;}
 var ICONS={
  deep:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
  briefing:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0V9"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8z"/></svg>',
+ map:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.7 6.8-4.2M8.6 13.3l6.8 4.2"/></svg>',
  concepts:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>',
  archive:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>',
  learning:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5"/><path d="M22 10v6"/></svg>',
@@ -818,7 +919,7 @@ var ICONS={
  chevUp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>',
  ext:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>'
 };
-var TABS=[["deep","깊게 읽기"],["briefing","브리핑"],["concepts","개념 사전"],["archive","아카이브"],["learning","내 학습"]];
+var TABS=[["deep","깊게 읽기"],["briefing","브리핑"],["map","연결 지도"],["concepts","개념 사전"],["archive","아카이브"],["learning","내 학습"]];
 
 /* 본문에서 개념 용어 첫 등장만 점선 밑줄 버튼으로 */
 function linkTerms(text, seen){
@@ -1087,7 +1188,9 @@ function deepList(){
 }
 function deepArticle(n){
   var seen={};
-  var h='<button type="button" class="back" data-action="back-deep">'+ICONS.back+"깊게 읽기 목록</button>"
+  var h=(state.mapReturn
+      ?'<button type="button" class="back" data-action="back-map">'+ICONS.back+"연결 지도로</button>"
+      :'<button type="button" class="back" data-action="back-deep">'+ICONS.back+"깊게 읽기 목록</button>")
     +'<article class="article"><div class="row spread"><span class="meta">'+fmtDate(n.date)+" · "+esc(n.source)
     +(n.kind==="heisenberg"?' · <span class="badge heis">하이젠버그</span>':" · "+esc(n.category)+(n.isCore?' · <span class="badge core">핵심 뉴스</span>':"")+(isAfternoon(n)?' · <span class="badge afternoon">오후 업데이트 · 2차 브리핑</span>':""))
     +"</span>"+bookmarkBtn(n.id)+"</div>"
@@ -1173,6 +1276,543 @@ function newsDetail(n){
     +(isDeep(n)?'<button type="button" class="cta" data-action="open-deep" data-id="'+n.id+'">깊게 읽기로 자세히 보기</button>':"")
     +'<p style="margin:8px 0 0;text-align:center"><a class="source-link" href="'+esc(n.url)+'" target="_blank" rel="noopener noreferrer">원문 보기 · '+esc(n.source)+ICONS.ext+"</a></p>"
     +"</article>";
+}
+
+
+/* ── 연결 지도 ──
+   점 하나가 뉴스 하나다. 굵은 실선은 DIRECT_NEWS_LINKS에 기록된 직접
+   인과·후속 연결만, 점선은 같은 주제 스레드(threadId)로 묶인 뉴스를
+   시간순으로 이은 것이다. 기록에 없는 연결은 만들지 않는다. */
+var GRAPH_CATEGORIES=[
+  ["메모리","#0E7C6B"],["파운드리","#5B6ABF"],["공정","#D97706"],["패키징","#E85D3F"],
+  ["장비·소재","#6A994E"],["시장·정책","#9B5DE5"],["기업","#2F80ED"]
+];
+var GRAPH_CAT_COLOR={};
+GRAPH_CATEGORIES.forEach(function(c){GRAPH_CAT_COLOR[c[0]]=c[1];});
+var GRAPH_RELATION={prior_stage:"앞 단계",precursor:"전조",cause:"원인",follow_up_basis:"후속 근거"};
+var GRAPH_DIRECT=[];
+Object.keys(DIRECT_NEWS_LINKS).forEach(function(key){
+  var from=newsMap[+key];
+  if(!from||from.kind==="heisenberg") return;
+  (DIRECT_NEWS_LINKS[key]||[]).forEach(function(link){
+    var to=newsMap[link.id];
+    if(!to||to.kind==="heisenberg"||to.id===from.id) return;
+    GRAPH_DIRECT.push({a:from.id,b:to.id,reason:link.reason||"",
+      relation:link.relation||"",threadId:link.threadId||""});
+  });
+});
+var GRAPH_THREADS={};
+GRAPH_DIRECT.forEach(function(e){
+  if(!e.threadId) return;
+  var t=GRAPH_THREADS[e.threadId]||(GRAPH_THREADS[e.threadId]={name:e.threadId,ids:{},links:0});
+  t.ids[e.a]=true; t.ids[e.b]=true; t.links++;
+});
+function graphChrono(a,b){
+  if(a.date!==b.date) return a.date<b.date?-1:1;
+  var ea=isAfternoon(a)?1:0, eb=isAfternoon(b)?1:0;
+  if(ea!==eb) return ea-eb;
+  return (a.rank||0)-(b.rank||0)||a.id-b.id;
+}
+function graphThreadNodes(name){
+  var t=GRAPH_THREADS[name]; if(!t) return [];
+  return Object.keys(t.ids).map(function(id){return newsMap[+id];})
+    .filter(Boolean).sort(graphChrono);
+}
+function graphThreadList(){
+  return Object.keys(GRAPH_THREADS).map(function(name){
+    var nodes=graphThreadNodes(name);
+    return {name:name,count:nodes.length,last:nodes.length?nodes[nodes.length-1].date:""};
+  }).sort(function(a,b){
+    return b.count-a.count||(a.last<b.last?1:-1)||(a.name<b.name?-1:1);
+  });
+}
+function graphBaseNodes(){
+  if(state.mapThread) return graphThreadNodes(state.mapThread);
+  var list=NEWS.filter(function(n){return n.kind!=="heisenberg";});
+  if(state.mapRange==="all") return list;
+  var days=state.mapRange==="14"?14:7;
+  var cutoff=shiftDate(DATA.date,-(days-1));
+  return list.filter(function(n){return n.date>=cutoff;});
+}
+function graphLayoutKey(){
+  return state.mapThread?("thread:"+state.mapThread):("range:"+state.mapRange);
+}
+function graphEdges(baseIds){
+  var direct=GRAPH_DIRECT.filter(function(e){return baseIds[e.a]&&baseIds[e.b];});
+  var directPair={};
+  direct.forEach(function(e){
+    directPair[Math.min(e.a,e.b)+":"+Math.max(e.a,e.b)]=true;
+  });
+  var threadMap={};
+  var names=state.mapThread?[state.mapThread]:Object.keys(GRAPH_THREADS);
+  names.forEach(function(name){
+    var nodes=graphThreadNodes(name).filter(function(n){return baseIds[n.id];});
+    for(var i=0;i+1<nodes.length;i++){
+      var a=nodes[i].id, b=nodes[i+1].id;
+      var pair=Math.min(a,b)+":"+Math.max(a,b);
+      if(directPair[pair]) continue;
+      if(!threadMap[pair]) threadMap[pair]={a:a,b:b,threads:[]};
+      if(threadMap[pair].threads.indexOf(name)<0) threadMap[pair].threads.push(name);
+    }
+  });
+  var thread=Object.keys(threadMap).map(function(k){return threadMap[k];});
+  return {direct:direct,thread:thread};
+}
+var graphLayoutCache={};
+function graphHash(n){
+  var x=Math.sin(n*127.1+311.7)*43758.5453;
+  return x-Math.floor(x);
+}
+function graphLayout(base,edges,key){
+  if(graphLayoutCache[key]) return graphLayoutCache[key];
+  var pos={};
+  if(state.mapThread){
+    /* 주제 흐름은 시간순 세로 흐름으로: 위가 과거, 아래가 최근 */
+    var n=base.length;
+    base.forEach(function(node,i){
+      var y=n===1?500:90+(820*i)/(n-1);
+      var x=n===1?380:(i%2===0?245:515);
+      pos[node.id]={x:x,y:y};
+    });
+  }else{
+    var cats=GRAPH_CATEGORIES.map(function(c){return c[0];})
+      .filter(function(cat){return base.some(function(node){return node.category===cat;});});
+    var centers={};
+    cats.forEach(function(cat,i){
+      var ang=(i/Math.max(cats.length,1))*Math.PI*2-Math.PI/2;
+      centers[cat]={x:380+Math.cos(ang)*150,y:500+Math.sin(ang)*228};
+    });
+    var vel={};
+    base.forEach(function(node){
+      var c=centers[node.category]||{x:380,y:500};
+      var ang=graphHash(node.id)*Math.PI*2, rad=20+graphHash(node.id+999)*108;
+      pos[node.id]={x:c.x+Math.cos(ang)*rad,y:c.y+Math.sin(ang)*rad};
+      vel[node.id]={x:0,y:0};
+    });
+    var springs=edges.direct.map(function(e){return {a:e.a,b:e.b,len:125,k:.014};})
+      .concat(edges.thread.map(function(e){return {a:e.a,b:e.b,len:180,k:.006};}));
+    var iterations=base.length>140?240:300;
+    for(var iter=0;iter<iterations;iter++){
+      var cool=1-iter/(iterations*1.2);
+      var i,j,dx,dy,d2,d,f;
+      for(i=0;i<base.length;i++){
+        for(j=i+1;j<base.length;j++){
+          var pa=pos[base[i].id], pb=pos[base[j].id];
+          dx=pa.x-pb.x; dy=pa.y-pb.y; d2=dx*dx+dy*dy+60; d=Math.sqrt(d2);
+          f=Math.min(4300/d2,2)*cool;
+          dx=dx/d*f; dy=dy/d*f;
+          vel[base[i].id].x+=dx; vel[base[i].id].y+=dy;
+          vel[base[j].id].x-=dx; vel[base[j].id].y-=dy;
+        }
+      }
+      springs.forEach(function(sp){
+        var pa=pos[sp.a], pb=pos[sp.b]; if(!pa||!pb) return;
+        var dx=pb.x-pa.x, dy=pb.y-pa.y;
+        var d=Math.sqrt(dx*dx+dy*dy)||1;
+        var f=(d-sp.len)*sp.k*cool;
+        vel[sp.a].x+=dx/d*f; vel[sp.a].y+=dy/d*f;
+        vel[sp.b].x-=dx/d*f; vel[sp.b].y-=dy/d*f;
+      });
+      base.forEach(function(node){
+        var p=pos[node.id], v=vel[node.id];
+        var c=centers[node.category]||{x:380,y:500};
+        v.x+=(c.x-p.x)*.0058*cool+(380-p.x)*.001*cool;
+        v.y+=(c.y-p.y)*.0058*cool+(500-p.y)*.001*cool;
+        v.x*=.82; v.y*=.82;
+        var sp=Math.sqrt(v.x*v.x+v.y*v.y);
+        if(sp>20){v.x=v.x/sp*20; v.y=v.y/sp*20;}
+        p.x+=v.x; p.y+=v.y;
+        if(p.x<42){p.x=42;v.x*=-.4;} if(p.x>718){p.x=718;v.x*=-.4;}
+        if(p.y<42){p.y=42;v.y*=-.4;} if(p.y>958){p.y=958;v.y*=-.4;}
+      });
+    }
+  }
+  graphLayoutCache[key]=pos;
+  return pos;
+}
+function graphShortTitle(title){
+  var t=String(title).replace(/\([^)]*\)/g,"").replace(/\s+/g," ").trim();
+  return t.length>17?t.slice(0,17)+"…":t;
+}
+function graphVisibleData(){
+  var base=graphBaseNodes();
+  var baseIds={}; base.forEach(function(n){baseIds[n.id]=true;});
+  var edges=graphEdges(baseIds);
+  var visible=base.filter(function(n){return state.mapHiddenCats.indexOf(n.category)<0;});
+  var visibleIds={}; visible.forEach(function(n){visibleIds[n.id]=true;});
+  var direct=edges.direct.filter(function(e){return visibleIds[e.a]&&visibleIds[e.b];});
+  var thread=edges.thread.filter(function(e){return visibleIds[e.a]&&visibleIds[e.b];});
+  var degree={};
+  direct.concat(thread).forEach(function(e){
+    degree[e.a]=(degree[e.a]||0)+1; degree[e.b]=(degree[e.b]||0)+1;
+  });
+  return {base:base,baseIds:baseIds,edges:edges,visible:visible,visibleIds:visibleIds,
+    direct:direct,thread:thread,degree:degree,key:graphLayoutKey()};
+}
+function graphSearchResults(){
+  var q=state.mapQ.trim().toLowerCase();
+  if(!q) return [];
+  return NEWS.filter(function(n){
+    return n.kind!=="heisenberg"
+      &&(n.title.toLowerCase().indexOf(q)>=0
+        ||(n.deepTitle||"").toLowerCase().indexOf(q)>=0);
+  }).sort(function(a,b){return graphChrono(b,a);}).slice(0,8);
+}
+function graphDetail(data){
+  var sel=state.mapSelected!=null?newsMap[state.mapSelected]:null;
+  if(!sel){
+    return '<section class="card map-detail" aria-label="연결 지도 안내">'
+      +'<h2>점을 눌러 보세요</h2>'
+      +'<p class="sub">점을 한 번 누르면 연결된 뉴스와 이유가 강조되고, 같은 점을 한 번 더 누르면 그 뉴스의 깊게 읽기로 이동해요. 배경을 끌면 지도가 움직이고, 두 손가락이나 ＋·－ 버튼으로 확대할 수 있어요.</p>'
+      +"</section>";
+  }
+  var incoming=[], outgoing=[];
+  GRAPH_DIRECT.forEach(function(e){
+    if(e.a===sel.id) incoming.push(e);
+    if(e.b===sel.id) outgoing.push(e);
+  });
+  function connItem(e,otherId,dirLabel){
+    var other=newsMap[otherId]; if(!other) return "";
+    var outside=!data.visibleIds[otherId];
+    return '<button type="button" class="map-conn" data-action="map-select-node" data-id="'+otherId
+      +'" aria-label="'+esc(other.title)+' 지도에서 선택">'
+      +'<span class="map-conn-main"><span class="row" style="gap:6px;flex-wrap:wrap">'
+      +'<span class="badge">'+esc(other.category)+"</span>"
+      +(e.relation&&GRAPH_RELATION[e.relation]?'<span class="badge mid">'+GRAPH_RELATION[e.relation]+"</span>":"")
+      +(outside?'<span class="badge hard">현재 지도 범위 밖</span>':"")
+      +'<span class="meta">'+fmtDate(other.date)+" · "+dirLabel+"</span></span>"
+      +'<span class="map-conn-title" style="margin-top:6px">'+esc(other.title)+"</span>"
+      +(e.reason?'<span class="map-conn-reason">'+esc(e.reason)+"</span>":"")
+      +'</span><span class="direct-go" aria-hidden="true">›</span></button>';
+  }
+  var threads=Object.keys(GRAPH_THREADS).filter(function(name){
+    return GRAPH_THREADS[name].ids[sel.id];
+  });
+  var h='<section class="card map-detail" aria-label="선택한 뉴스 연결">'
+    +'<div class="row" style="gap:6px;flex-wrap:wrap"><span class="badge">'+esc(sel.category)+"</span>"
+    +(sel.isCore?'<span class="badge core">핵심 뉴스</span>':"")
+    +'<span class="meta">'+fmtDate(sel.date)+" · "+esc(sel.source)+"</span></div>"
+    +"<h2 style=\"margin-top:10px\">"+esc(sel.title)+"</h2>"
+    +'<p class="sub">같은 점을 한 번 더 누르거나 아래 버튼을 누르면 깊게 읽기로 이동하고, 돌아오면 이 지도가 그대로 남아 있어요.</p>'
+    +'<div class="map-detail-actions">'
+    +'<button type="button" class="map-open-deep" data-action="map-open-selected">깊게 읽기 열기</button>'
+    +'<button type="button" class="map-clear-sel" data-action="map-clear-selection">선택 해제</button>'
+    +"</div>";
+  if(incoming.length||outgoing.length){
+    h+='<h3 class="map-conn-head">직접 연결 · '+(incoming.length+outgoing.length)+"건</h3>"
+      +incoming.sort(function(a,b){return graphChrono(newsMap[a.b],newsMap[b.b]);})
+        .map(function(e){return connItem(e,e.b,"이전 뉴스");}).join("")
+      +outgoing.sort(function(a,b){return graphChrono(newsMap[a.a],newsMap[b.a]);})
+        .map(function(e){return connItem(e,e.a,"이후 뉴스");}).join("");
+  }else{
+    h+='<h3 class="map-conn-head">직접 연결</h3>'
+      +'<p class="sub">이 뉴스에 기록된 직접 인과·후속 연결은 아직 없어요.</p>';
+  }
+  if(threads.length){
+    h+='<h3 class="map-conn-head">같은 주제 스레드</h3><div class="map-thread-row">'
+      +threads.map(function(name){
+        return '<button type="button" class="map-thread-btn" data-action="map-thread" data-id="'
+          +esc(name)+'" aria-label="'+esc(name)+' 주제 흐름만 보기">'+esc(name)
+          +" · "+graphThreadNodes(name).length+"건</button>";
+      }).join("")+"</div>";
+  }
+  return h+"</section>";
+}
+function mapTab(){
+  var data=graphVisibleData();
+  var pos=graphLayout(data.base,data.edges,data.key);
+  var sel=state.mapSelected;
+  var neighbors={};
+  if(sel!=null){
+    data.direct.concat(data.thread).forEach(function(e){
+      if(e.a===sel) neighbors[e.b]=true;
+      if(e.b===sel) neighbors[e.a]=true;
+    });
+  }
+  var q=state.mapQ.trim().toLowerCase();
+  var matchIds={};
+  if(q){
+    NEWS.forEach(function(n){
+      if(n.kind!=="heisenberg"&&(n.title.toLowerCase().indexOf(q)>=0
+        ||(n.deepTitle||"").toLowerCase().indexOf(q)>=0)) matchIds[n.id]=true;
+    });
+  }
+  var rangeLabel=state.mapThread
+    ?"주제 흐름 · "+data.visible.length+"건"
+    :(state.mapRange==="all"?"전체":("최근 "+state.mapRange+"일"))
+      +" · "+data.visible.length+"건";
+  var h='<p class="eyebrow">Connection Map · 연결 지도</p><h1>뉴스가 어떻게<br>이어졌는지 봐요</h1>'
+    +'<p class="sub">점 하나가 뉴스 하나예요. 굵은 실선은 직접 인과·후속으로 기록된 연결, 점선은 같은 주제 스레드를 시간순으로 이은 흐름이에요.</p>'
+    +'<section class="map-controls" aria-label="연결 지도 필터">'
+    +'<div class="map-range" role="group" aria-label="기간 범위">'
+    +[["7","최근 7일"],["14","최근 14일"],["all","전체"]].map(function(r){
+      var on=!state.mapThread&&state.mapRange===r[0];
+      return '<button type="button" class="'+(on?"sel":"")+'" data-action="map-range" data-id="'+r[0]
+        +'" aria-pressed="'+on+'"'+(state.mapThread?" disabled":"")+">"+r[1]+"</button>";
+    }).join("")+"</div>"
+    +'<label class="map-field-label" for="map-thread-select">주제 스레드</label>'
+    +'<select id="map-thread-select" class="map-select" aria-label="주제 스레드 필터">'
+    +'<option value="">전체 주제 (기간 범위 적용)</option>'
+    +graphThreadList().map(function(t){
+      return '<option value="'+esc(t.name)+'"'+(state.mapThread===t.name?" selected":"")+">"
+        +esc(t.name)+" · "+t.count+"건</option>";
+    }).join("")+"</select>"
+    +(state.mapThread
+      ?'<p class="map-note">주제를 고르면 기간과 관계없이 그 주제의 전체 흐름을 위쪽 과거부터 아래쪽 최근 순으로 보여줘요.</p>'
+      :'<p class="map-note">'+(state.mapRange==="all"
+          ?"아카이브 전체 뉴스를 보여줘요."
+          :"최근 "+state.mapRange+"일("+fmtDate(shiftDate(DATA.date,-(Number(state.mapRange)-1)))
+            +"부터 "+fmtDate(DATA.date)+"까지) 뉴스를 보여줘요.")+"</p>")
+    +'<label class="search">'+ICONS.search
+    +'<input id="map-q" type="search" placeholder="뉴스 제목 검색" value="'+esc(state.mapQ)
+    +'" aria-label="뉴스 제목 검색"></label>';
+  if(q){
+    var results=graphSearchResults();
+    h+='<div class="map-results" aria-label="제목 검색 결과">'
+      +(results.length?results.map(function(n){
+          return '<button type="button" class="map-result" data-action="map-search-node" data-id="'+n.id
+            +'" aria-label="'+esc(n.title)+' 지도에서 찾기">'
+            +'<span class="map-result-main"><span class="row" style="gap:6px;flex-wrap:wrap">'
+            +'<span class="badge">'+esc(n.category)+'</span><span class="meta">'+fmtDate(n.date)+"</span></span>"
+            +'<span class="map-result-title" style="margin-top:5px">'+esc(n.title)+"</span></span>"
+            +'<span class="direct-go" aria-hidden="true">›</span></button>';
+        }).join("")
+        :'<p class="map-note">제목에 맞는 뉴스가 없어요.</p>')
+      +"</div>";
+  }
+  h+='<div class="map-legend" role="group" aria-label="카테고리 범례 필터">'
+    +GRAPH_CATEGORIES.map(function(c){
+      var cnt=data.base.filter(function(n){return n.category===c[0];}).length;
+      if(!cnt) return "";
+      var off=state.mapHiddenCats.indexOf(c[0])>=0;
+      return '<button type="button" class="map-legend-item'+(off?" off":"")
+        +'" data-action="map-cat" data-id="'+c[0]+'" aria-pressed="'+(!off)
+        +'" aria-label="'+c[0]+" 카테고리 "+(off?"보이기":"숨기기")+'">'
+        +'<span class="dot" style="background:'+c[1]+'"></span>'+c[0]
+        +'<span class="cnt">'+cnt+"</span></button>";
+    }).join("")+"</div>"
+    +'<div class="map-line-key"><span><i class="map-line-sample"></i>직접 연결 (인과·후속)</span>'
+    +'<span><i class="map-line-sample dashed"></i>같은 주제 스레드</span></div>'
+    +"</section>";
+  var baseR=data.visible.length>120?13:data.visible.length>60?15:data.visible.length>25?17:20;
+  var fontSize=data.visible.length>120?30:state.mapThread?25:27;
+  var view=state.mapView&&state.mapViewKey===data.key?state.mapView:{k:1,tx:0,ty:0};
+  h+='<div class="map-stage" id="map-stage" data-zoom="low">'
+    +'<div class="map-stats">'+esc(rangeLabel)+" · 실선 "+data.direct.length
+    +" · 점선 "+data.thread.length+"</div>"
+    +'<div class="map-zoom">'
+    +'<button type="button" data-action="map-zoom-in" aria-label="지도 확대">＋</button>'
+    +'<button type="button" data-action="map-zoom-out" aria-label="지도 축소">－</button>'
+    +'<button type="button" class="fit" data-action="map-fit" aria-label="지도 전체 맞춤">맞춤</button>'
+    +'<span class="zoom-pct" id="map-zoom-pct"></span></div>';
+  if(!data.visible.length){
+    h+='<div class="map-empty">보이는 뉴스가 없어요.<br>범례에서 카테고리를 다시 켜 보세요.</div>';
+  }else{
+    h+='<svg role="group" aria-label="뉴스 연결 그래프. 점 '+data.visible.length
+      +'개, 직접 연결 '+data.direct.length+'개, 주제 스레드 연결 '+data.thread.length+'개">'
+      +'<defs><marker id="map-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" '
+      +'markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FF7A59"/></marker></defs>'
+      +'<g id="map-viewport" transform="translate('+view.tx+" "+view.ty+") scale("+view.k+')">';
+    data.thread.forEach(function(e){
+      var pa=pos[e.a], pb=pos[e.b]; if(!pa||!pb) return;
+      var hl=sel!=null&&(e.a===sel||e.b===sel);
+      h+='<line class="map-edge thread'+(hl?" hl":sel!=null?" dim":"")
+        +'" x1="'+pa.x+'" y1="'+pa.y+'" x2="'+pb.x+'" y2="'+pb.y+'"><title>'
+        +esc(e.threads.join(" · "))+"</title></line>";
+    });
+    data.direct.forEach(function(e){
+      var pa=pos[e.a], pb=pos[e.b]; if(!pa||!pb) return;
+      var hl=sel!=null&&(e.a===sel||e.b===sel);
+      h+='<line class="map-edge direct'+(hl?" hl":sel!=null?" dim":"")
+        +'" x1="'+pa.x+'" y1="'+pa.y+'" x2="'+pb.x+'" y2="'+pb.y+'"><title>'
+        +esc(e.reason)+"</title></line>";
+    });
+    data.visible.forEach(function(n){
+      var p=pos[n.id]; if(!p) return;
+      var deg=data.degree[n.id]||0;
+      var r=baseR+Math.min(deg,6)*1.3+(n.isCore?2:0);
+      var isSel=sel===n.id;
+      var dim=sel!=null&&!isSel&&!neighbors[n.id];
+      var searchDim=q&&!matchIds[n.id]&&!isSel;
+      var labelAlways=isSel||neighbors[n.id]||!!state.mapThread;
+      h+='<g class="map-node'+(dim?" dim":searchDim?" search-dim":"")
+        +'" data-map-node="'+n.id+'" transform="translate('+p.x+" "+p.y+')" '
+        +'tabindex="0" role="button" aria-pressed="'+isSel+'" aria-label="'
+        +esc(fmtDate(n.date)+" "+n.category+" 뉴스: "+n.title
+          +(isSel?". 선택됨. 한 번 더 누르면 깊게 읽기 열기":". 누르면 연결 강조"))+'">'
+        +"<title>"+esc(n.title)+"</title>"
+        +'<circle class="hit" r="'+Math.max(r+16,34)+'"></circle>'
+        +(isSel?'<circle class="halo" r="'+(r+8)+'"></circle>':"")
+        +'<circle class="body" r="'+r+'" fill="'
+        +(GRAPH_CAT_COLOR[n.category]||"#0E4F4A")+'"></circle>'
+        +(state.mapThread
+          ?'<text class="map-date" y="'+(-r-12)+'" font-size="23">'
+            +esc(n.date.slice(5).replace("-","/"))+"</text>":"")
+        +'<text class="map-label'+(labelAlways?" always":deg>=4?" hub":"")
+        +'" y="'+(r+fontSize+4)+'" font-size="'+fontSize+'">'
+        +esc(graphShortTitle(n.title))+"</text></g>";
+    });
+    h+="</g></svg>";
+  }
+  h+="</div>"+graphDetail(data);
+  return h;
+}
+var mapSuppressClickUntil=0;
+function mapStageEl(){return document.getElementById("map-stage");}
+function applyMapView(){
+  var stage=mapStageEl(), vp=document.getElementById("map-viewport");
+  if(!stage||!vp||!state.mapView) return;
+  var v=state.mapView;
+  vp.setAttribute("transform","translate("+v.tx+" "+v.ty+") scale("+v.k+")");
+  stage.setAttribute("data-zoom",v.k>1.05?"high":v.k>0.55?"mid":"low");
+  stage.style.setProperty("--map-k",v.k);
+  var pct=document.getElementById("map-zoom-pct");
+  if(pct&&v.fitK) pct.textContent=Math.round(v.k/v.fitK*100)+"%";
+}
+function fitMapView(){
+  var stage=mapStageEl(); if(!stage) return;
+  var data=graphVisibleData();
+  var pos=graphLayout(data.base,data.edges,data.key);
+  var pts=data.visible.map(function(n){return pos[n.id];}).filter(Boolean);
+  var rect=stage.getBoundingClientRect();
+  if(!pts.length||!rect.width){state.mapView={k:1,tx:0,ty:0,fitK:1};state.mapViewKey=data.key;return;}
+  var minX=Math.min.apply(null,pts.map(function(p){return p.x;}));
+  var maxX=Math.max.apply(null,pts.map(function(p){return p.x;}));
+  var minY=Math.min.apply(null,pts.map(function(p){return p.y;}));
+  var maxY=Math.max.apply(null,pts.map(function(p){return p.y;}));
+  var pad=state.mapThread?95:58;
+  var k=Math.min(rect.width/Math.max(maxX-minX+pad*2,1),
+    rect.height/Math.max(maxY-minY+pad*2,1));
+  k=Math.max(.1,Math.min(k,1.15));
+  state.mapView={k:k,fitK:k,
+    tx:rect.width/2-(minX+maxX)/2*k,
+    ty:rect.height/2-(minY+maxY)/2*k};
+  state.mapViewKey=data.key;
+  applyMapView();
+}
+function zoomMapView(factor,cx,cy){
+  var stage=mapStageEl(); if(!stage||!state.mapView) return;
+  var rect=stage.getBoundingClientRect();
+  if(cx==null){cx=rect.width/2;cy=rect.height/2;}
+  var v=state.mapView;
+  var next=Math.max(.1,Math.min(v.k*factor,2.6));
+  var ratio=next/v.k;
+  v.tx=cx-(cx-v.tx)*ratio;
+  v.ty=cy-(cy-v.ty)*ratio;
+  v.k=next;
+  applyMapView();
+}
+function centerMapNode(id){
+  var stage=mapStageEl(); if(!stage) return;
+  var data=graphVisibleData();
+  var pos=graphLayout(data.base,data.edges,data.key)[id];
+  if(!pos) return;
+  if(!state.mapView||state.mapViewKey!==data.key) fitMapView();
+  var rect=stage.getBoundingClientRect();
+  var v=state.mapView;
+  v.k=Math.max(v.k,Math.min((v.fitK||v.k)*1.7,1.1));
+  v.tx=rect.width/2-pos.x*v.k;
+  v.ty=rect.height/2-pos.y*v.k;
+  applyMapView();
+}
+function ensureMapNodeVisible(id){
+  var node=newsMap[id]; if(!node) return;
+  if(state.mapThread&&!GRAPH_THREADS[state.mapThread].ids[id]) state.mapThread="";
+  var data=graphVisibleData();
+  if(!data.baseIds[id]){state.mapRange="all";data=graphVisibleData();}
+  var hi=state.mapHiddenCats.indexOf(node.category);
+  if(hi>=0) state.mapHiddenCats.splice(hi,1);
+}
+function selectMapNode(id,center,scrollToStage){
+  ensureMapNodeVisible(id);
+  state.mapSelected=id;
+  render(true);
+  if(center||scrollToStage){
+    requestAnimationFrame(function(){
+      if(center) centerMapNode(id);
+      if(scrollToStage){
+        var stage=mapStageEl();
+        if(stage) stage.scrollIntoView({block:"start",behavior:"smooth"});
+      }
+    });
+  }
+}
+function openDeepFromMap(id){
+  state.mapScrollY=window.scrollY;
+  state.tab="map"; state.mapReturn=true;
+  state.deepId=id; state.detailId=null; state.sheet=null;
+  render();
+}
+function mountMap(){
+  var stage=mapStageEl();
+  if(!stage||state.tab!=="map"||state.deepId!=null||state.detailId!=null||state.showPapers) return;
+  var data=graphVisibleData();
+  if(!state.mapView||state.mapViewKey!==data.key) fitMapView();
+  else applyMapView();
+  var pointers={}, downPos=null, moved=0, pinch=null;
+  stage.addEventListener("pointerdown",function(e){
+    if(e.target.closest(".map-zoom")) return;
+    pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+    if(Object.keys(pointers).length===1){downPos={x:e.clientX,y:e.clientY};moved=0;}
+    pinch=null;
+    try{stage.setPointerCapture(e.pointerId);}catch(err){}
+  });
+  stage.addEventListener("pointermove",function(e){
+    if(!pointers[e.pointerId]||!state.mapView) return;
+    var prev=pointers[e.pointerId];
+    pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+    var ids=Object.keys(pointers);
+    if(ids.length===1){
+      var dx=e.clientX-prev.x, dy=e.clientY-prev.y;
+      if(downPos) moved=Math.max(moved,
+        Math.sqrt(Math.pow(e.clientX-downPos.x,2)+Math.pow(e.clientY-downPos.y,2)));
+      if(moved>3){
+        state.mapView.tx+=dx; state.mapView.ty+=dy; applyMapView();
+      }
+    }else if(ids.length===2){
+      var rect=stage.getBoundingClientRect();
+      var a=pointers[ids[0]], b=pointers[ids[1]];
+      var dist=Math.sqrt(Math.pow(a.x-b.x,2)+Math.pow(a.y-b.y,2))||1;
+      var mid={x:(a.x+b.x)/2-rect.left,y:(a.y+b.y)/2-rect.top};
+      if(pinch){
+        zoomMapView(dist/pinch.dist,mid.x,mid.y);
+        state.mapView.tx+=mid.x-pinch.mid.x;
+        state.mapView.ty+=mid.y-pinch.mid.y;
+        applyMapView();
+      }
+      pinch={dist:dist,mid:mid};
+      moved=99;
+    }
+  });
+  function endPointer(e){
+    delete pointers[e.pointerId];
+    if(Object.keys(pointers).length<2) pinch=null;
+    if(moved>6) mapSuppressClickUntil=Date.now()+350;
+  }
+  stage.addEventListener("pointerup",endPointer);
+  stage.addEventListener("pointercancel",endPointer);
+  stage.addEventListener("wheel",function(e){
+    if(!e.ctrlKey&&!e.metaKey) return;
+    e.preventDefault();
+    var rect=stage.getBoundingClientRect();
+    zoomMapView(e.deltaY<0?1.14:1/1.14,e.clientX-rect.left,e.clientY-rect.top);
+  },{passive:false});
+  stage.addEventListener("click",function(e){
+    var nodeEl=e.target.closest("[data-map-node]");
+    if(!nodeEl) return;
+    if(Date.now()<mapSuppressClickUntil) return;
+    var id=+nodeEl.getAttribute("data-map-node");
+    if(state.mapSelected===id) openDeepFromMap(id);
+    else{state.mapSelected=id;render(true);}
+  });
+  stage.addEventListener("keydown",function(e){
+    var nodeEl=e.target.closest&&e.target.closest("[data-map-node]");
+    if(!nodeEl||(e.key!=="Enter"&&e.key!==" ")) return;
+    e.preventDefault();
+    var id=+nodeEl.getAttribute("data-map-node");
+    if(state.mapSelected===id) openDeepFromMap(id);
+    else{state.mapSelected=id;render(true);}
+  });
 }
 
 /* ── 개념 사전 ── */
@@ -1572,13 +2212,16 @@ function render(keepScroll){
   else if(state.detailId!=null) html=newsDetail(newsMap[state.detailId]);
   else if(state.tab==="deep") html=deepList();
   else if(state.tab==="briefing") html=briefing();
+  else if(state.tab==="map") html=mapTab();
   else if(state.tab==="concepts") html=conceptsTab();
   else if(state.tab==="archive") html=archiveTab();
   else html=learningTab();
   app.innerHTML=html;
   document.getElementById("tabbar").innerHTML=TABS.map(function(t){
     var sel=!state.showPapers && (state.tab===t[0] && state.deepId==null && state.detailId==null
-      || (t[0]==="deep"&&state.deepId!=null) || (t[0]==="briefing"&&state.detailId!=null));
+      || (t[0]==="map"&&state.mapReturn&&state.deepId!=null)
+      || (t[0]==="deep"&&state.deepId!=null&&!state.mapReturn)
+      || (t[0]==="briefing"&&state.detailId!=null));
     return '<button type="button" class="tab'+(sel?" sel":"")+'" data-action="tab" data-id="'+t[0]+'" aria-pressed="'+!!sel+'">'+ICONS[t[0]]+"<span>"+t[1]+"</span></button>";
   }).join("");
   var pt=document.getElementById("papers-toggle");
@@ -1587,6 +2230,7 @@ function render(keepScroll){
   pt.setAttribute("aria-pressed",String(state.showPapers));
   pt.innerHTML=state.showPapers?ICONS.back+"News":ICONS.fileText+"Papers";
   renderSheet();
+  mountMap();
   if(!keepScroll) window.scrollTo(0,0);
 }
 
@@ -1609,16 +2253,40 @@ document.addEventListener("click",function(e){
     }
     render(true);
   }
-  else if(act==="tab"){state.showPapers=false;state.tab=id;state.deepId=null;state.detailId=null;if(id==="deep")state.deepDay="today";render();}
+  else if(act==="map-range"){state.mapRange=id;state.mapThread="";state.mapQ="";state.mapView=null;
+    if(state.mapSelected!=null&&!graphVisibleData().baseIds[state.mapSelected])state.mapSelected=null;
+    render(true);}
+  else if(act==="map-thread"){state.mapThread=id;state.mapQ="";state.mapView=null;
+    if(state.mapSelected!=null&&!graphVisibleData().baseIds[state.mapSelected])state.mapSelected=null;
+    render(true);
+    requestAnimationFrame(function(){var st=mapStageEl();
+      if(st)st.scrollIntoView({block:"start",behavior:"smooth"});});}
+  else if(act==="map-cat"){
+    var hi=state.mapHiddenCats.indexOf(id);
+    if(hi>=0)state.mapHiddenCats.splice(hi,1);else state.mapHiddenCats.push(id);
+    if(state.mapSelected!=null&&newsMap[state.mapSelected]
+      &&state.mapHiddenCats.indexOf(newsMap[state.mapSelected].category)>=0)state.mapSelected=null;
+    render(true);}
+  else if(act==="map-zoom-in"){zoomMapView(1.35);}
+  else if(act==="map-zoom-out"){zoomMapView(1/1.35);}
+  else if(act==="map-fit"){fitMapView();}
+  else if(act==="map-clear-selection"){state.mapSelected=null;render(true);}
+  else if(act==="map-open-selected"){if(state.mapSelected!=null)openDeepFromMap(state.mapSelected);}
+  else if(act==="map-select-node"){selectMapNode(+id,true,true);}
+  else if(act==="map-search-node"){selectMapNode(+id,true,true);}
+  else if(act==="back-map"){state.deepId=null;state.detailId=null;state.tab="map";state.mapReturn=false;
+    render(true);window.scrollTo(0,state.mapScrollY||0);}
+  else if(act==="tab"){state.showPapers=false;state.tab=id;state.deepId=null;state.detailId=null;state.mapReturn=false;if(id==="deep")state.deepDay="today";render();}
   else if(act==="deep-day"){state.deepDay=id;state.deepId=null;state.detailId=null;render();}
-  else if(act==="open-deep"){state.deepId=+id;state.detailId=null;state.tab="deep";state.sheet=null;render();}
+  else if(act==="open-deep"){state.deepId=+id;state.detailId=null;
+    if(!state.mapReturn)state.tab="deep";state.sheet=null;render();}
   else if(act==="open-news"){var on=newsMap[+id];
     if(on&&isDeep(on)){state.deepId=+id;state.detailId=null;state.tab="deep";}
     else{state.detailId=+id;state.deepId=null;}
     render();}
   else if(act==="deep-filter"){state.deepFilter=id;render(true);}
   else if(act==="briefing-cat"){state.briefingCat=id;render(true);}
-  else if(act==="back-deep"){state.deepId=null;render();}
+  else if(act==="back-deep"){state.deepId=null;state.mapReturn=false;render();}
   else if(act==="back-detail"){state.detailId=null;render();}
   else if(act==="bookmark"){
     var nid=+id;
@@ -1629,7 +2297,7 @@ document.addEventListener("click",function(e){
   else if(act==="close-sheet"){state.sheet=null;renderSheet();}
   else if(act==="sheet-news"){state.sheet=null;var sn=newsMap[+id];
     if(sn&&isDeep(sn)){state.deepId=+id;state.detailId=null;state.tab="deep";}
-    else{state.detailId=+id;state.deepId=null;state.tab="briefing";}
+    else{state.detailId=+id;state.deepId=null;state.tab="briefing";state.mapReturn=false;}
     render();}
   else if(act==="learn"){
     state.learned=has(state.learned,id)?state.learned.filter(function(x){return x!==id;}):state.learned.concat(id);
@@ -1670,6 +2338,14 @@ document.addEventListener("click",function(e){
 document.addEventListener("input",function(e){
   if(e.target.id==="concept-q"){state.conceptQ=e.target.value;rerenderKeepFocus("concept-q");}
   if(e.target.id==="archive-q"){state.archiveQ=e.target.value;rerenderKeepFocus("archive-q");}
+  if(e.target.id==="map-q"){state.mapQ=e.target.value;rerenderKeepFocus("map-q");}
+});
+document.addEventListener("change",function(e){
+  if(e.target.id==="map-thread-select"){
+    state.mapThread=e.target.value;state.mapQ="";state.mapView=null;
+    if(state.mapSelected!=null&&!graphVisibleData().baseIds[state.mapSelected])state.mapSelected=null;
+    render(true);
+  }
 });
 function rerenderKeepFocus(inputId){
   var pos=document.getElementById(inputId).selectionStart;
