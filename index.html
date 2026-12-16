@@ -343,84 +343,108 @@ details.answer p{padding-bottom:14px}
   .notify-row{grid-template-columns:72px 1fr auto;gap:10px}
 }
 
-/* 연결 지도 (옵시디언 그래프) */
-.map-controls{margin-top:18px;background:var(--surface);border:1px solid var(--border);
-  border-radius:20px;padding:16px;box-shadow:var(--shadow)}
-.map-range{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--section);
-  border-radius:999px;padding:5px}
-.map-range button{min-height:42px;border-radius:999px;font-weight:800;font-size:14.5px;color:var(--dim)}
-.map-range button.sel{background:var(--accent);color:#fff;box-shadow:var(--shadow)}
-.map-range button:disabled{opacity:.45;cursor:default}
-.map-field-label{display:block;font-size:12.5px;font-weight:800;color:var(--dim);margin:16px 0 7px}
+/* 연결 지도 (옵시디언 그래프 뷰) */
+html,body{overflow-x:clip}
+.map-page{width:100vw;position:relative;left:50%;transform:translateX(-50%);margin-top:-14px}
+.map-stage{position:relative;height:calc(100dvh - 126px);min-height:540px;overflow:hidden;
+  background:
+    radial-gradient(120% 90% at 50% 42%,#FDFBF6 0%,var(--bg) 58%,#F3EDDF 100%);
+  touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;
+  -webkit-tap-highlight-color:transparent}
+.map-stage:active{cursor:grabbing}
+.map-stage>svg{position:absolute;inset:0;display:block;width:100%;height:100%}
+.map-overlay{position:absolute;z-index:5}
+.map-topbar{top:10px;left:10px;right:10px;display:flex;align-items:flex-start;
+  justify-content:space-between;gap:8px;pointer-events:none}
+.map-topbar>*{pointer-events:auto}
+.map-range{display:flex;gap:3px;background:rgba(255,255,255,.88);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border:1px solid var(--border);border-radius:999px;padding:4px;box-shadow:var(--shadow)}
+.map-range button{min-height:36px;padding:5px 13px;border-radius:999px;font-weight:800;
+  font-size:13.5px;color:var(--dim);white-space:nowrap}
+.map-range button.sel{background:var(--accent);color:#fff}
+.map-range button:disabled{opacity:.42;cursor:default}
+.map-tools-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 15px;
+  border-radius:999px;background:rgba(255,255,255,.9);border:1px solid var(--border);
+  box-shadow:var(--shadow);font-size:13.5px;font-weight:800;color:var(--accent);white-space:nowrap;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.map-tools-btn .on-dot{width:7px;height:7px;border-radius:999px;background:var(--coral);flex:none}
+.map-stats{top:62px;left:12px;background:rgba(255,255,255,.82);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  border:1px solid var(--border);border-radius:999px;padding:5px 11px;
+  font-family:var(--mono);font-size:11px;font-weight:700;color:var(--accent);
+  pointer-events:none;max-width:calc(100% - 24px);line-height:1.45;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.map-tools{top:62px;right:12px;width:min(364px,calc(100% - 24px));
+  max-height:calc(100% - 158px);overflow-y:auto;background:rgba(255,255,255,.97);
+  border:1px solid var(--border);border-radius:18px;padding:15px;box-shadow:0 10px 34px rgba(26,26,26,.13)}
+.map-field-label{display:block;font-size:12.5px;font-weight:800;color:var(--dim);margin:0 0 7px}
 .map-select{width:100%;min-height:48px;border:1px solid var(--border);border-radius:14px;
   background:var(--surface);color:var(--text);font:inherit;font-size:15px;font-weight:700;
   padding:10px 40px 10px 14px}
 .map-select:focus-visible{outline:2.5px solid var(--coral);outline-offset:2px}
 .map-note{color:var(--dim);font-size:13px;line-height:1.6;margin:8px 0 0}
-.map-controls .search{margin-top:14px;box-shadow:none}
+.map-tools .search{margin-top:14px;box-shadow:none}
 .map-results{margin-top:8px}
 .map-result{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;
   padding:12px 2px;border-top:1px solid var(--border);min-height:48px;border-radius:4px}
 .map-result:active{background:var(--section)}
 .map-result-main{flex:1;min-width:0}
 .map-result-title{display:block;font-size:15px;font-weight:800;line-height:1.5;word-break:keep-all}
-.map-legend{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
-.map-legend-item{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:6px 12px;
-  border-radius:999px;border:1px solid var(--border);background:var(--surface);
-  font-size:13px;font-weight:800;color:var(--text)}
-.map-legend-item .dot{width:11px;height:11px;border-radius:999px;flex:none}
-.map-legend-item .cnt{font-family:var(--mono);font-size:11.5px;color:var(--dim);font-weight:500}
-.map-legend-item.off{opacity:.42;color:var(--dim)}
-.map-legend-item.off .dot{background:var(--border)!important}
 .map-line-key{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;color:var(--dim);
   font-size:13px;font-weight:700;line-height:1.5}
 .map-line-key span{display:inline-flex;align-items:center;gap:8px}
-.map-line-sample{display:inline-block;width:34px;border-top:3px solid var(--accent);border-radius:99px}
+.map-line-sample{display:inline-block;width:34px;border-top:2px solid var(--accent);border-radius:99px}
 .map-line-sample.dashed{border-top:2px dashed #9A8F7A}
-.map-stage{position:relative;margin-top:14px;height:560px;border:1px solid var(--border);
-  border-radius:20px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow);
-  background-image:radial-gradient(circle,#E9E1D2 1.1px,transparent 1.2px);
-  background-size:22px 22px;touch-action:none;cursor:grab}
-.map-stage:active{cursor:grabbing}
-.map-stage svg{display:block;width:100%;height:100%}
-.map-stats{position:absolute;left:12px;top:12px;z-index:3;background:rgba(255,255,255,.94);
-  border:1px solid var(--border);border-radius:999px;padding:6px 12px;
-  font-family:var(--mono);font-size:11.5px;font-weight:700;color:var(--accent);
-  pointer-events:none;max-width:calc(100% - 84px);line-height:1.45}
-.map-zoom{position:absolute;right:12px;top:12px;z-index:3;display:flex;flex-direction:column;gap:7px}
-.map-zoom button{width:42px;height:42px;min-height:42px;border-radius:999px;background:rgba(255,255,255,.96);
-  border:1px solid var(--border);box-shadow:var(--shadow);color:var(--accent);
-  font-size:19px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.map-legend{left:10px;bottom:10px;max-width:calc(100% - 76px);
+  display:flex;flex-wrap:wrap;gap:5px}
+.map-legend-item{display:inline-flex;align-items:center;gap:5px;min-height:31px;padding:4px 9px;
+  border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,.86);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  font-size:11.5px;font-weight:800;color:var(--text);line-height:1.3}
+.map-legend-item .dot{width:8px;height:8px;border-radius:999px;flex:none}
+.map-legend-item .cnt{font-family:var(--mono);font-size:10px;color:var(--dim);font-weight:500}
+.map-legend-item.off{opacity:.45;color:var(--dim)}
+.map-legend-item.off .dot{background:var(--border)!important}
+.map-zoom{right:10px;bottom:10px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.map-zoom button{width:41px;height:41px;min-height:41px;border-radius:999px;
+  background:rgba(255,255,255,.92);border:1px solid var(--border);box-shadow:var(--shadow);
+  color:var(--accent);font-size:19px;font-weight:800;display:flex;align-items:center;
+  justify-content:center;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .map-zoom button.fit{font-size:11.5px}
-.map-zoom .zoom-pct{text-align:center;font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--dim)}
-.map-edge{vector-effect:non-scaling-stroke;pointer-events:none;transition:opacity .15s ease}
-.map-edge.direct{stroke:var(--accent);stroke-width:2.2;opacity:.42}
-.map-edge.thread{stroke:#9A8F7A;stroke-width:1.4;stroke-dasharray:5 5;opacity:.5}
+.map-zoom .zoom-pct{text-align:center;font-family:var(--mono);font-size:10.5px;
+  font-weight:700;color:var(--dim);background:rgba(255,255,255,.75);
+  border-radius:999px;padding:2px 7px}
+.map-edge{vector-effect:non-scaling-stroke;pointer-events:none;transition:opacity .18s ease}
+.map-edge.direct{stroke:#52796F;stroke-width:1.25;opacity:.34}
+.map-edge.thread{stroke:#A79B84;stroke-width:1;stroke-dasharray:4 5;opacity:.42}
 .map-edge.hl{opacity:1}
-.map-edge.direct.hl{stroke:var(--coral);stroke-width:3.4;marker-end:url(#map-arrow)}
-.map-edge.thread.hl{stroke:var(--accent);stroke-width:2.4}
-.map-edge.dim{opacity:.05}
-.map-node{cursor:pointer;transition:opacity .15s ease}
+.map-edge.direct.hl{stroke:var(--coral);stroke-width:2.2;marker-end:url(#map-arrow)}
+.map-edge.thread.hl{stroke:var(--accent);stroke-width:1.8}
+.map-edge.dim{opacity:.045}
+.map-node{cursor:pointer;transition:opacity .18s ease}
 .map-node circle.hit{fill:transparent;pointer-events:all}
-.map-node circle.body{stroke:#fff;stroke-width:2.4;vector-effect:non-scaling-stroke;pointer-events:none}
-.map-node circle.halo{fill:none;stroke:var(--coral);stroke-width:2.4;stroke-dasharray:5 4;
-  vector-effect:non-scaling-stroke}
-.map-node.dim{opacity:.14}
-.map-node.search-dim{opacity:.22}
+.map-node circle.body{stroke:rgba(255,255,255,.92);stroke-width:1.4;
+  vector-effect:non-scaling-stroke;pointer-events:none}
+.map-node circle.halo{fill:none;stroke:var(--coral);stroke-width:2;stroke-dasharray:4 4;
+  vector-effect:non-scaling-stroke;pointer-events:none}
+.map-node.dim{opacity:.13}
+.map-node.search-dim{opacity:.2}
 .map-node:focus{outline:none}
-.map-node:focus-visible circle.body{stroke:var(--coral);stroke-width:3.4}
-.map-label{fill:var(--text);font-weight:700;text-anchor:middle;pointer-events:none;
-  font-size:calc(13px/var(--map-k,.5));
-  paint-order:stroke;stroke:rgba(250,247,240,.92);stroke-width:5px;stroke-linejoin:round;opacity:0}
-.map-label.always{opacity:.92}
-.map-stage[data-zoom="mid"] .map-label.hub{opacity:.85}
-.map-stage[data-zoom="high"] .map-label{opacity:.88}
+.map-node:focus-visible circle.body{stroke:var(--coral);stroke-width:3}
+.map-label{fill:#33302A;font-weight:650;text-anchor:middle;pointer-events:none;
+  paint-order:stroke;stroke:rgba(250,247,240,.94);stroke-width:4px;stroke-linejoin:round;
+  opacity:0;transition:opacity .18s ease}
+.map-label.show{opacity:.92}
+.map-label.strong{font-weight:850;fill:var(--accent)}
 .map-date{fill:var(--accent);font-family:var(--mono);font-weight:700;text-anchor:middle;
-  font-size:calc(11px/var(--map-k,.5));
-  pointer-events:none;paint-order:stroke;stroke:rgba(250,247,240,.92);stroke-width:5px}
+  pointer-events:none;paint-order:stroke;stroke:rgba(250,247,240,.94);stroke-width:4px;
+  opacity:0;transition:opacity .18s ease}
+.map-date.show{opacity:.88}
 .map-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
   padding:32px;text-align:center;color:var(--dim);font-weight:800;line-height:1.65}
-.map-detail{margin-top:14px}
+.map-detail-wrap{max-width:520px;margin:0 auto;padding:16px 16px 0}
+.map-detail{margin:0}
 .map-detail h2{font-size:20px;line-height:1.45;word-break:keep-all}
 .map-detail-actions{display:flex;gap:8px;margin-top:16px}
 .map-detail-actions>*{flex:1;display:flex;align-items:center;justify-content:center;min-height:50px;
@@ -438,8 +462,15 @@ details.answer p{padding-bottom:14px}
 .map-thread-btn{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:8px 14px;
   border-radius:999px;background:var(--accent-soft);color:var(--accent);
   font-size:13.5px;font-weight:800;text-align:left;line-height:1.45}
-@media(max-width:380px){.map-stage{height:520px}}
-@media(prefers-reduced-motion:reduce){.map-edge,.map-node{transition:none}}
+@media(min-width:900px){.map-stage{min-height:600px}}
+@media(max-width:380px){
+  .map-range button{padding:5px 10px;font-size:13px}
+  .map-tools-btn{padding:8px 12px}
+  .map-legend-item{font-size:11px;padding:4px 8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .map-edge,.map-node,.map-label,.map-date{transition:none}
+}
 /* 상단 바 + Papers (PaperScroll 영어 논문 피드) */
 .topbar{position:sticky;top:0;z-index:20;background:rgba(250,247,240,.95);
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
@@ -891,7 +922,7 @@ var state={
   showPapers:false, paperFilter:"all", paperIndex:0, paperAbstractOpen:false,
   paperLiked:store.get("paperLiked",[]), paperSaved:store.get("paperSaved",[]),
   mapRange:"7", mapThread:"", mapHiddenCats:[], mapQ:"", mapSelected:null,
-  mapReturn:false, mapScrollY:0, mapView:null, mapViewKey:""
+  mapReturn:false, mapScrollY:0, mapView:null, mapViewKey:"", mapToolsOpen:false
 };
 
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
@@ -1284,8 +1315,8 @@ function newsDetail(n){
    인과·후속 연결만, 점선은 같은 주제 스레드(threadId)로 묶인 뉴스를
    시간순으로 이은 것이다. 기록에 없는 연결은 만들지 않는다. */
 var GRAPH_CATEGORIES=[
-  ["메모리","#0E7C6B"],["파운드리","#5B6ABF"],["공정","#D97706"],["패키징","#E85D3F"],
-  ["장비·소재","#6A994E"],["시장·정책","#9B5DE5"],["기업","#2F80ED"]
+  ["메모리","#2F7D72"],["파운드리","#6673A6"],["공정","#B98246"],["패키징","#C96A52"],
+  ["장비·소재","#718F57"],["시장·정책","#8A6FA8"],["기업","#5B84B1"]
 ];
 var GRAPH_CAT_COLOR={};
 GRAPH_CATEGORIES.forEach(function(c){GRAPH_CAT_COLOR[c[0]]=c[1];});
@@ -1334,8 +1365,14 @@ function graphBaseNodes(){
   var cutoff=shiftDate(DATA.date,-(days-1));
   return list.filter(function(n){return n.date>=cutoff;});
 }
+function graphStageAspect(){
+  var w=window.innerWidth||390;
+  var h=Math.max(540,(window.innerHeight||760)-126);
+  return Math.max(.45,Math.min(1.9,w/h));
+}
 function graphLayoutKey(){
-  return state.mapThread?("thread:"+state.mapThread):("range:"+state.mapRange);
+  var base=state.mapThread?("thread:"+state.mapThread):("range:"+state.mapRange);
+  return base+"|a"+Math.round(graphStageAspect()*4);
 }
 function graphEdges(baseIds){
   var direct=GRAPH_DIRECT.filter(function(e){return baseIds[e.a]&&baseIds[e.b];});
@@ -1365,68 +1402,140 @@ function graphHash(n){
 }
 function graphLayout(base,edges,key){
   if(graphLayoutCache[key]) return graphLayoutCache[key];
-  var pos={};
-  if(state.mapThread){
-    /* 주제 흐름은 시간순 세로 흐름으로: 위가 과거, 아래가 최근 */
-    var n=base.length;
-    base.forEach(function(node,i){
-      var y=n===1?500:90+(820*i)/(n-1);
-      var x=n===1?380:(i%2===0?245:515);
-      pos[node.id]={x:x,y:y};
-    });
-  }else{
-    var cats=GRAPH_CATEGORIES.map(function(c){return c[0];})
-      .filter(function(cat){return base.some(function(node){return node.category===cat;});});
-    var centers={};
-    cats.forEach(function(cat,i){
-      var ang=(i/Math.max(cats.length,1))*Math.PI*2-Math.PI/2;
-      centers[cat]={x:380+Math.cos(ang)*150,y:500+Math.sin(ang)*228};
-    });
-    var vel={};
-    base.forEach(function(node){
-      var c=centers[node.category]||{x:380,y:500};
-      var ang=graphHash(node.id)*Math.PI*2, rad=20+graphHash(node.id+999)*108;
-      pos[node.id]={x:c.x+Math.cos(ang)*rad,y:c.y+Math.sin(ang)*rad};
-      vel[node.id]={x:0,y:0};
-    });
-    var springs=edges.direct.map(function(e){return {a:e.a,b:e.b,len:125,k:.014};})
-      .concat(edges.thread.map(function(e){return {a:e.a,b:e.b,len:180,k:.006};}));
-    var iterations=base.length>140?240:300;
-    for(var iter=0;iter<iterations;iter++){
-      var cool=1-iter/(iterations*1.2);
-      var i,j,dx,dy,d2,d,f;
-      for(i=0;i<base.length;i++){
-        for(j=i+1;j<base.length;j++){
-          var pa=pos[base[i].id], pb=pos[base[j].id];
-          dx=pa.x-pb.x; dy=pa.y-pb.y; d2=dx*dx+dy*dy+60; d=Math.sqrt(d2);
-          f=Math.min(4300/d2,2)*cool;
-          dx=dx/d*f; dy=dy/d*f;
-          vel[base[i].id].x+=dx; vel[base[i].id].y+=dy;
-          vel[base[j].id].x-=dx; vel[base[j].id].y-=dy;
-        }
-      }
-      springs.forEach(function(sp){
-        var pa=pos[sp.a], pb=pos[sp.b]; if(!pa||!pb) return;
-        var dx=pb.x-pa.x, dy=pb.y-pa.y;
-        var d=Math.sqrt(dx*dx+dy*dy)||1;
-        var f=(d-sp.len)*sp.k*cool;
-        vel[sp.a].x+=dx/d*f; vel[sp.a].y+=dy/d*f;
-        vel[sp.b].x-=dx/d*f; vel[sp.b].y-=dy/d*f;
-      });
-      base.forEach(function(node){
-        var p=pos[node.id], v=vel[node.id];
-        var c=centers[node.category]||{x:380,y:500};
-        v.x+=(c.x-p.x)*.0058*cool+(380-p.x)*.001*cool;
-        v.y+=(c.y-p.y)*.0058*cool+(500-p.y)*.001*cool;
-        v.x*=.82; v.y*=.82;
-        var sp=Math.sqrt(v.x*v.x+v.y*v.y);
-        if(sp>20){v.x=v.x/sp*20; v.y=v.y/sp*20;}
-        p.x+=v.x; p.y+=v.y;
-        if(p.x<42){p.x=42;v.x*=-.4;} if(p.x>718){p.x=718;v.x*=-.4;}
-        if(p.y<42){p.y=42;v.y*=-.4;} if(p.y>958){p.y=958;v.y*=-.4;}
+  var pos={}, vel={}, anchor={}, degree={}, adj={};
+  base.forEach(function(node){
+    degree[node.id]=0; adj[node.id]=[]; vel[node.id]={x:0,y:0};
+  });
+  function link(a,b){
+    if(!adj[a]||!adj[b]) return;
+    adj[a].push(b); adj[b].push(a); degree[a]++; degree[b]++;
+  }
+  edges.direct.forEach(function(e){link(e.a,e.b);});
+  edges.thread.forEach(function(e){link(e.a,e.b);});
+  var seen={}, comps=[], isolates=[];
+  base.forEach(function(node){
+    if(seen[node.id]) return;
+    if(degree[node.id]===0){seen[node.id]=true;isolates.push(node);return;}
+    var comp=[], stack=[node.id]; seen[node.id]=true;
+    while(stack.length){
+      var id=stack.pop(); comp.push(newsMap[id]);
+      adj[id].forEach(function(nb){
+        if(!seen[nb]){seen[nb]=true;stack.push(nb);}
       });
     }
+    comps.push(comp);
+  });
+  comps.sort(function(a,b){return b.length-a.length;});
+  var aspect=graphStageAspect();
+  var sx=Math.sqrt(aspect), sy=1/sx;
+  var golden=Math.PI*(3-Math.sqrt(5));
+  var mainRadius=comps.length?48*Math.sqrt(comps[0].length)+36:0;
+  comps.forEach(function(comp,ci){
+    var cr=48*Math.sqrt(comp.length)+36;
+    var cx=0, cy=0;
+    if(ci>0){
+      var ang=ci*golden+graphHash(comp[0].id)*.7;
+      var dist=mainRadius+cr+80+(ci-1)*64;
+      cx=Math.cos(ang)*dist; cy=Math.sin(ang)*dist;
+    }
+    var start=comp.slice().sort(function(a,b){return degree[b.id]-degree[a.id];})[0];
+    var order=[], inComp={}, queue=[start.id]; inComp[start.id]=true;
+    while(queue.length){
+      var cur=queue.shift(); order.push(cur);
+      adj[cur].slice().sort(function(a,b){return degree[b]-degree[a];})
+        .forEach(function(nb){
+          if(!inComp[nb]&&degree[nb]>0){inComp[nb]=true;queue.push(nb);}
+        });
+    }
+    comp.forEach(function(node){if(!inComp[node.id])order.push(node.id);});
+    var phase=graphHash(comp[0].id+77)*Math.PI*2;
+    order.forEach(function(id,i){
+      var r=34*Math.sqrt(i), a=i*golden+phase;
+      pos[id]={x:(cx+Math.cos(a)*r)*sx,y:(cy+Math.sin(a)*r)*sy};
+    });
+  });
+  var isoRadius=Math.max(620,isolates.length*14,mainRadius+300);
+  isolates.forEach(function(node,i){
+    var a=i*golden+graphHash(node.id+31)*.9;
+    var r=isoRadius*(.84+graphHash(node.id+57)*.34);
+    pos[node.id]={x:Math.cos(a)*r*sx,y:Math.sin(a)*r*sy};
+    anchor[node.id]={x:pos[node.id].x,y:pos[node.id].y};
+  });
+  var threadMode=!!state.mapThread;
+  var anchorY={};
+  if(threadMode&&base.length>1){
+    var chrono=base.slice().sort(graphChrono);
+    var spanY=190*Math.sqrt(base.length/aspect)*.92;
+    chrono.forEach(function(node,i){
+      anchorY[node.id]=-spanY/2+spanY*i/(base.length-1);
+      if(pos[node.id]) pos[node.id].y=anchorY[node.id];
+    });
   }
+  var springs=edges.direct.map(function(e){
+      return {a:e.a,b:e.b,len:threadMode?118:104,k:threadMode?.026:.02};
+    }).concat(edges.thread.map(function(e){
+      return {a:e.a,b:e.b,len:threadMode?132:150,k:threadMode?.018:.009};
+    }));
+  var iterations=base.length>170?340:base.length>90?460:540;
+  for(var iter=0;iter<iterations;iter++){
+    var cool=1-iter/(iterations*1.25);
+    var i,j,dx,dy,d2,d,f;
+    for(i=0;i<base.length;i++){
+      for(j=i+1;j<base.length;j++){
+        var pa=pos[base[i].id], pb=pos[base[j].id];
+        dx=pa.x-pb.x; dy=pa.y-pb.y; d2=dx*dx+dy*dy+140; d=Math.sqrt(d2);
+        f=Math.min(8200/d2,1.5)*cool;
+        if(d<44) f+=(44-d)*.035*cool;
+        dx=dx/d*f; dy=dy/d*f;
+        vel[base[i].id].x+=dx; vel[base[i].id].y+=dy;
+        vel[base[j].id].x-=dx; vel[base[j].id].y-=dy;
+      }
+    }
+    springs.forEach(function(sp){
+      var pa=pos[sp.a], pb=pos[sp.b]; if(!pa||!pb) return;
+      var dx=pb.x-pa.x, dy=pb.y-pa.y;
+      var d=Math.sqrt(dx*dx+dy*dy)||1;
+      var f=(d-sp.len)*sp.k*cool;
+      vel[sp.a].x+=dx/d*f; vel[sp.a].y+=dy/d*f;
+      vel[sp.b].x-=dx/d*f; vel[sp.b].y-=dy/d*f;
+    });
+    base.forEach(function(node){
+      var p=pos[node.id], v=vel[node.id];
+      if(threadMode&&anchorY[node.id]!=null){
+        v.x+=-p.x*.0012*cool;
+        v.y+=(anchorY[node.id]-p.y)*.04*cool;
+      }else if(anchor[node.id]){
+        v.x+=(anchor[node.id].x-p.x)*.0035*cool;
+        v.y+=(anchor[node.id].y-p.y)*.0035*cool;
+      }else{
+        v.x+=-p.x*.0015*cool;
+        v.y+=-p.y*.0015*cool;
+      }
+      v.x*=.85; v.y*=.85;
+      var sp=Math.sqrt(v.x*v.x+v.y*v.y);
+      if(sp>24){v.x=v.x/sp*24;v.y=v.y/sp*24;}
+      p.x+=v.x; p.y+=v.y;
+    });
+  }
+  var xs=base.map(function(n){return pos[n.id].x;});
+  var ys=base.map(function(n){return pos[n.id].y;});
+  var minX=Math.min.apply(null,xs), maxX=Math.max.apply(null,xs);
+  var minY=Math.min.apply(null,ys), maxY=Math.max.apply(null,ys);
+  var spacing=threadMode?190:152;
+  var targetW=spacing*Math.sqrt(Math.max(base.length,1)*aspect);
+  var targetH=spacing*Math.sqrt(Math.max(base.length,1)/aspect);
+  var scaleX=targetW/Math.max(maxX-minX,1);
+  var scaleY=targetH/Math.max(maxY-minY,1);
+  var ratio=scaleX/scaleY;
+  if(ratio>1.8||ratio<1/1.8){
+    var gm=Math.sqrt(scaleX*scaleY), lim=ratio>1?Math.sqrt(1.8):1/Math.sqrt(1.8);
+    scaleX=gm*lim; scaleY=gm/lim;
+  }
+  var midX=(minX+maxX)/2, midY=(minY+maxY)/2;
+  base.forEach(function(node){
+    var p=pos[node.id];
+    p.x=(p.x-midX)*scaleX; p.y=(p.y-midY)*scaleY;
+  });
   graphLayoutCache[key]=pos;
   return pos;
 }
@@ -1518,17 +1627,17 @@ function graphDetail(data){
   }
   return h+"</section>";
 }
+var mapCurrent=null;
 function mapTab(){
   var data=graphVisibleData();
   var pos=graphLayout(data.base,data.edges,data.key);
   var sel=state.mapSelected;
-  var neighbors={};
-  if(sel!=null){
-    data.direct.concat(data.thread).forEach(function(e){
-      if(e.a===sel) neighbors[e.b]=true;
-      if(e.b===sel) neighbors[e.a]=true;
-    });
-  }
+  var adjacency={};
+  data.visible.forEach(function(n){adjacency[n.id]={};});
+  data.direct.concat(data.thread).forEach(function(e){
+    if(adjacency[e.a]) adjacency[e.a][e.b]=true;
+    if(adjacency[e.b]) adjacency[e.b][e.a]=true;
+  });
   var q=state.mapQ.trim().toLowerCase();
   var matchIds={};
   if(q){
@@ -1537,50 +1646,110 @@ function mapTab(){
         ||(n.deepTitle||"").toLowerCase().indexOf(q)>=0)) matchIds[n.id]=true;
     });
   }
+  mapCurrent={data:data,pos:pos,adjacency:adjacency,matchIds:matchIds,q:q};
   var rangeLabel=state.mapThread
     ?"주제 흐름 · "+data.visible.length+"건"
     :(state.mapRange==="all"?"전체":("최근 "+state.mapRange+"일"))
       +" · "+data.visible.length+"건";
-  var h='<p class="eyebrow">Connection Map · 연결 지도</p><h1>뉴스가 어떻게<br>이어졌는지 봐요</h1>'
-    +'<p class="sub">점 하나가 뉴스 하나예요. 굵은 실선은 직접 인과·후속으로 기록된 연결, 점선은 같은 주제 스레드를 시간순으로 이은 흐름이에요.</p>'
-    +'<section class="map-controls" aria-label="연결 지도 필터">'
+  var toolsActive=!!(state.mapThread||q);
+  var graphHtml="", overlayHtml="";
+  if(!data.visible.length){
+    graphHtml+='<div class="map-empty">보이는 뉴스가 없어요.<br>범례에서 카테고리를 다시 켜 보세요.</div>';
+  }else{
+    graphHtml+='<svg role="group" aria-label="뉴스 연결 그래프. 점 '+data.visible.length
+      +'개, 직접 연결 '+data.direct.length+'개, 주제 스레드 연결 '+data.thread.length+'개">'
+      +'<defs><marker id="map-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" '
+      +'markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FF7A59"/></marker></defs>'
+      +'<g id="map-viewport">';
+    data.thread.forEach(function(e){
+      var pa=pos[e.a], pb=pos[e.b]; if(!pa||!pb) return;
+      graphHtml+='<line class="map-edge thread" data-a="'+e.a+'" data-b="'+e.b
+        +'" x1="'+pa.x.toFixed(1)+'" y1="'+pa.y.toFixed(1)
+        +'" x2="'+pb.x.toFixed(1)+'" y2="'+pb.y.toFixed(1)+'"><title>'
+        +esc(e.threads.join(" · "))+"</title></line>";
+    });
+    data.direct.forEach(function(e){
+      var pa=pos[e.a], pb=pos[e.b]; if(!pa||!pb) return;
+      graphHtml+='<line class="map-edge direct" data-a="'+e.a+'" data-b="'+e.b
+        +'" x1="'+pa.x.toFixed(1)+'" y1="'+pa.y.toFixed(1)
+        +'" x2="'+pb.x.toFixed(1)+'" y2="'+pb.y.toFixed(1)+'"><title>'
+        +esc(e.reason)+"</title></line>";
+    });
+    data.visible.forEach(function(n){
+      var p=pos[n.id]; if(!p) return;
+      var deg=data.degree[n.id]||0;
+      var rScr=3.2+Math.sqrt(deg)*1.55+(n.isCore?.7:0);
+      var isSel=sel===n.id;
+      var short=graphShortTitle(n.title);
+      graphHtml+='<g class="map-node" data-map-node="'+n.id+'" data-x="'+p.x.toFixed(1)
+        +'" data-y="'+p.y.toFixed(1)+'" data-deg="'+deg+'" data-r="'+rScr.toFixed(2)
+        +'" data-label-len="'+short.length+'" data-core="'+(n.isCore?1:0)
+        +'" transform="translate('+p.x.toFixed(1)+" "+p.y.toFixed(1)+')" '
+        +'tabindex="0" role="button" aria-pressed="'+isSel+'" aria-label="'
+        +esc(fmtDate(n.date)+" "+n.category+" 뉴스: "+n.title
+          +(isSel?". 선택됨. 한 번 더 누르면 깊게 읽기 열기":". 누르면 연결 강조"))+'">'
+        +"<title>"+esc(n.title)+"</title>"
+        +'<circle class="hit" r="40"></circle>'
+        +(isSel?'<circle class="halo" r="14"></circle>':"")
+        +'<circle class="body" r="7" fill="'
+        +(GRAPH_CAT_COLOR[n.category]||"#0E4F4A")+'"></circle>'
+        +(state.mapThread
+          ?'<text class="map-date">'+esc(n.date.slice(5).replace("-","/"))+"</text>":"")
+        +'<text class="map-label">'+esc(short)+"</text></g>";
+    });
+    graphHtml+="</g></svg>";
+  }
+  overlayHtml+='<div class="map-overlay map-topbar">'
     +'<div class="map-range" role="group" aria-label="기간 범위">'
-    +[["7","최근 7일"],["14","최근 14일"],["all","전체"]].map(function(r){
+    +[["7","7일"],["14","14일"],["all","전체"]].map(function(r){
       var on=!state.mapThread&&state.mapRange===r[0];
       return '<button type="button" class="'+(on?"sel":"")+'" data-action="map-range" data-id="'+r[0]
+        +'" aria-label="'+(r[0]==="all"?"전체 기간":"최근 "+r[0]+"일")
         +'" aria-pressed="'+on+'"'+(state.mapThread?" disabled":"")+">"+r[1]+"</button>";
     }).join("")+"</div>"
-    +'<label class="map-field-label" for="map-thread-select">주제 스레드</label>'
-    +'<select id="map-thread-select" class="map-select" aria-label="주제 스레드 필터">'
-    +'<option value="">전체 주제 (기간 범위 적용)</option>'
-    +graphThreadList().map(function(t){
-      return '<option value="'+esc(t.name)+'"'+(state.mapThread===t.name?" selected":"")+">"
-        +esc(t.name)+" · "+t.count+"건</option>";
-    }).join("")+"</select>"
-    +(state.mapThread
-      ?'<p class="map-note">주제를 고르면 기간과 관계없이 그 주제의 전체 흐름을 위쪽 과거부터 아래쪽 최근 순으로 보여줘요.</p>'
-      :'<p class="map-note">'+(state.mapRange==="all"
-          ?"아카이브 전체 뉴스를 보여줘요."
-          :"최근 "+state.mapRange+"일("+fmtDate(shiftDate(DATA.date,-(Number(state.mapRange)-1)))
-            +"부터 "+fmtDate(DATA.date)+"까지) 뉴스를 보여줘요.")+"</p>")
-    +'<label class="search">'+ICONS.search
-    +'<input id="map-q" type="search" placeholder="뉴스 제목 검색" value="'+esc(state.mapQ)
-    +'" aria-label="뉴스 제목 검색"></label>';
-  if(q){
-    var results=graphSearchResults();
-    h+='<div class="map-results" aria-label="제목 검색 결과">'
-      +(results.length?results.map(function(n){
-          return '<button type="button" class="map-result" data-action="map-search-node" data-id="'+n.id
-            +'" aria-label="'+esc(n.title)+' 지도에서 찾기">'
-            +'<span class="map-result-main"><span class="row" style="gap:6px;flex-wrap:wrap">'
-            +'<span class="badge">'+esc(n.category)+'</span><span class="meta">'+fmtDate(n.date)+"</span></span>"
-            +'<span class="map-result-title" style="margin-top:5px">'+esc(n.title)+"</span></span>"
-            +'<span class="direct-go" aria-hidden="true">›</span></button>';
-        }).join("")
-        :'<p class="map-note">제목에 맞는 뉴스가 없어요.</p>')
-      +"</div>";
+    +'<button type="button" class="map-tools-btn" data-action="map-tools" aria-expanded="'
+    +state.mapToolsOpen+'" aria-label="검색과 주제 스레드 도구 '+(state.mapToolsOpen?"닫기":"열기")+'">'
+    +(toolsActive?'<span class="on-dot" aria-hidden="true"></span>':"")
+    +"검색·주제</button></div>"
+    +'<div class="map-overlay map-stats">'+esc(rangeLabel)+" · 실선 "+data.direct.length
+    +" · 점선 "+data.thread.length+"</div>";
+  if(state.mapToolsOpen){
+    overlayHtml+='<section class="map-overlay map-tools" aria-label="연결 지도 검색과 주제 필터">'
+      +'<label class="map-field-label" for="map-thread-select">주제 스레드</label>'
+      +'<select id="map-thread-select" class="map-select" aria-label="주제 스레드 필터">'
+      +'<option value="">전체 주제 (기간 범위 적용)</option>'
+      +graphThreadList().map(function(t){
+        return '<option value="'+esc(t.name)+'"'+(state.mapThread===t.name?" selected":"")+">"
+          +esc(t.name)+" · "+t.count+"건</option>";
+      }).join("")+"</select>"
+      +(state.mapThread
+        ?'<p class="map-note">주제를 고르면 기간과 관계없이 그 주제의 전체 흐름을 보여줘요. 점 위 숫자는 날짜예요.</p>'
+        :'<p class="map-note">'+(state.mapRange==="all"
+            ?"아카이브 전체 뉴스를 보여줘요."
+            :"최근 "+state.mapRange+"일("+fmtDate(shiftDate(DATA.date,-(Number(state.mapRange)-1)))
+              +"부터 "+fmtDate(DATA.date)+"까지) 뉴스를 보여줘요.")+"</p>")
+      +'<label class="search">'+ICONS.search
+      +'<input id="map-q" type="search" placeholder="뉴스 제목 검색" value="'+esc(state.mapQ)
+      +'" aria-label="뉴스 제목 검색"></label>';
+    if(q){
+      var results=graphSearchResults();
+      overlayHtml+='<div class="map-results" aria-label="제목 검색 결과">'
+        +(results.length?results.map(function(n){
+            return '<button type="button" class="map-result" data-action="map-search-node" data-id="'+n.id
+              +'" aria-label="'+esc(n.title)+' 지도에서 찾기">'
+              +'<span class="map-result-main"><span class="row" style="gap:6px;flex-wrap:wrap">'
+              +'<span class="badge">'+esc(n.category)+'</span><span class="meta">'+fmtDate(n.date)+"</span></span>"
+              +'<span class="map-result-title" style="margin-top:5px">'+esc(n.title)+"</span></span>"
+              +'<span class="direct-go" aria-hidden="true">›</span></button>';
+          }).join("")
+          :'<p class="map-note">제목에 맞는 뉴스가 없어요.</p>')
+        +"</div>";
+    }
+    overlayHtml+='<div class="map-line-key"><span><i class="map-line-sample"></i>직접 연결 (인과·후속)</span>'
+      +'<span><i class="map-line-sample dashed"></i>같은 주제 스레드</span></div>'
+      +"</section>";
   }
-  h+='<div class="map-legend" role="group" aria-label="카테고리 범례 필터">'
+  overlayHtml+='<div class="map-overlay map-legend" role="group" aria-label="카테고리 범례 필터">'
     +GRAPH_CATEGORIES.map(function(c){
       var cnt=data.base.filter(function(n){return n.category===c[0];}).length;
       if(!cnt) return "";
@@ -1591,129 +1760,204 @@ function mapTab(){
         +'<span class="dot" style="background:'+c[1]+'"></span>'+c[0]
         +'<span class="cnt">'+cnt+"</span></button>";
     }).join("")+"</div>"
-    +'<div class="map-line-key"><span><i class="map-line-sample"></i>직접 연결 (인과·후속)</span>'
-    +'<span><i class="map-line-sample dashed"></i>같은 주제 스레드</span></div>'
-    +"</section>";
-  var baseR=data.visible.length>120?13:data.visible.length>60?15:data.visible.length>25?17:20;
-  var fontSize=data.visible.length>120?30:state.mapThread?25:27;
-  var view=state.mapView&&state.mapViewKey===data.key?state.mapView:{k:1,tx:0,ty:0};
-  h+='<div class="map-stage" id="map-stage" data-zoom="low">'
-    +'<div class="map-stats">'+esc(rangeLabel)+" · 실선 "+data.direct.length
-    +" · 점선 "+data.thread.length+"</div>"
-    +'<div class="map-zoom">'
+    +'<div class="map-overlay map-zoom">'
     +'<button type="button" data-action="map-zoom-in" aria-label="지도 확대">＋</button>'
     +'<button type="button" data-action="map-zoom-out" aria-label="지도 축소">－</button>'
     +'<button type="button" class="fit" data-action="map-fit" aria-label="지도 전체 맞춤">맞춤</button>'
-    +'<span class="zoom-pct" id="map-zoom-pct"></span></div>';
-  if(!data.visible.length){
-    h+='<div class="map-empty">보이는 뉴스가 없어요.<br>범례에서 카테고리를 다시 켜 보세요.</div>';
-  }else{
-    h+='<svg role="group" aria-label="뉴스 연결 그래프. 점 '+data.visible.length
-      +'개, 직접 연결 '+data.direct.length+'개, 주제 스레드 연결 '+data.thread.length+'개">'
-      +'<defs><marker id="map-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" '
-      +'markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FF7A59"/></marker></defs>'
-      +'<g id="map-viewport" transform="translate('+view.tx+" "+view.ty+") scale("+view.k+')">';
-    data.thread.forEach(function(e){
-      var pa=pos[e.a], pb=pos[e.b]; if(!pa||!pb) return;
-      var hl=sel!=null&&(e.a===sel||e.b===sel);
-      h+='<line class="map-edge thread'+(hl?" hl":sel!=null?" dim":"")
-        +'" x1="'+pa.x+'" y1="'+pa.y+'" x2="'+pb.x+'" y2="'+pb.y+'"><title>'
-        +esc(e.threads.join(" · "))+"</title></line>";
-    });
-    data.direct.forEach(function(e){
-      var pa=pos[e.a], pb=pos[e.b]; if(!pa||!pb) return;
-      var hl=sel!=null&&(e.a===sel||e.b===sel);
-      h+='<line class="map-edge direct'+(hl?" hl":sel!=null?" dim":"")
-        +'" x1="'+pa.x+'" y1="'+pa.y+'" x2="'+pb.x+'" y2="'+pb.y+'"><title>'
-        +esc(e.reason)+"</title></line>";
-    });
-    data.visible.forEach(function(n){
-      var p=pos[n.id]; if(!p) return;
-      var deg=data.degree[n.id]||0;
-      var r=baseR+Math.min(deg,6)*1.3+(n.isCore?2:0);
-      var isSel=sel===n.id;
-      var dim=sel!=null&&!isSel&&!neighbors[n.id];
-      var searchDim=q&&!matchIds[n.id]&&!isSel;
-      var labelAlways=isSel||neighbors[n.id]||!!state.mapThread;
-      h+='<g class="map-node'+(dim?" dim":searchDim?" search-dim":"")
-        +'" data-map-node="'+n.id+'" transform="translate('+p.x+" "+p.y+')" '
-        +'tabindex="0" role="button" aria-pressed="'+isSel+'" aria-label="'
-        +esc(fmtDate(n.date)+" "+n.category+" 뉴스: "+n.title
-          +(isSel?". 선택됨. 한 번 더 누르면 깊게 읽기 열기":". 누르면 연결 강조"))+'">'
-        +"<title>"+esc(n.title)+"</title>"
-        +'<circle class="hit" r="'+Math.max(r+16,34)+'"></circle>'
-        +(isSel?'<circle class="halo" r="'+(r+8)+'"></circle>':"")
-        +'<circle class="body" r="'+r+'" fill="'
-        +(GRAPH_CAT_COLOR[n.category]||"#0E4F4A")+'"></circle>'
-        +(state.mapThread
-          ?'<text class="map-date" y="'+(-r-12)+'" font-size="23">'
-            +esc(n.date.slice(5).replace("-","/"))+"</text>":"")
-        +'<text class="map-label'+(labelAlways?" always":deg>=4?" hub":"")
-        +'" y="'+(r+fontSize+4)+'" font-size="'+fontSize+'">'
-        +esc(graphShortTitle(n.title))+"</text></g>";
-    });
-    h+="</g></svg>";
-  }
-  h+="</div>"+graphDetail(data);
-  return h;
+    +'<span class="zoom-pct" id="map-zoom-pct"></span></div>'
+  return '<div class="map-page"><div class="map-stage" id="map-stage" data-zoom="low"'
+    +' role="region" aria-label="연결 지도">'
+    +overlayHtml+graphHtml+"</div>"
+    +'<div class="map-detail-wrap">'+graphDetail(data)+"</div></div>";
 }
 var mapSuppressClickUntil=0;
+var mapHoverId=null, mapAnimId=0, mapInertiaId=0;
 function mapStageEl(){return document.getElementById("map-stage");}
+function mapReducedMotion(){
+  return window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+function cancelMapMotion(){
+  if(mapAnimId) cancelAnimationFrame(mapAnimId);
+  if(mapInertiaId) cancelAnimationFrame(mapInertiaId);
+  mapAnimId=0; mapInertiaId=0;
+}
+function mapFocusId(){
+  return state.mapSelected!=null?state.mapSelected:mapHoverId;
+}
+function refreshMapFocus(){
+  var stage=mapStageEl(); if(!stage||!mapCurrent) return;
+  var focus=mapFocusId();
+  var nb=focus!=null?(mapCurrent.adjacency[focus]||{}):{};
+  stage.querySelectorAll("[data-map-node]").forEach(function(el){
+    var id=+el.getAttribute("data-map-node");
+    var dim=focus!=null&&id!==focus&&!nb[id];
+    var searchDim=!dim&&focus==null&&mapCurrent.q&&!mapCurrent.matchIds[id];
+    el.classList.toggle("dim",!!dim);
+    el.classList.toggle("search-dim",!!searchDim);
+  });
+  stage.querySelectorAll(".map-edge").forEach(function(el){
+    var a=+el.getAttribute("data-a"), b=+el.getAttribute("data-b");
+    var hl=focus!=null&&(a===focus||b===focus);
+    el.classList.toggle("hl",!!hl);
+    el.classList.toggle("dim",focus!=null&&!hl);
+  });
+}
 function applyMapView(){
   var stage=mapStageEl(), vp=document.getElementById("map-viewport");
   if(!stage||!vp||!state.mapView) return;
   var v=state.mapView;
   vp.setAttribute("transform","translate("+v.tx+" "+v.ty+") scale("+v.k+")");
-  stage.setAttribute("data-zoom",v.k>1.05?"high":v.k>0.55?"mid":"low");
-  stage.style.setProperty("--map-k",v.k);
+  var ratio=v.fitK?v.k/v.fitK:1;
+  stage.setAttribute("data-zoom",ratio>2.2?"high":ratio>1.15?"mid":"low");
   var pct=document.getElementById("map-zoom-pct");
-  if(pct&&v.fitK) pct.textContent=Math.round(v.k/v.fitK*100)+"%";
+  if(pct) pct.textContent=Math.round(ratio*100)+"%";
+  refreshMapFocus();
+  var focus=mapFocusId();
+  var nb=focus!=null&&mapCurrent?(mapCurrent.adjacency[focus]||{}):{};
+  var degThreshold=ratio<.85?6:ratio<1.25?4:ratio<1.8?3:ratio<2.6?2:ratio<3.8?1:0;
+  var zoomScale=Math.max(.78,Math.min(1.5,
+    .84+.16*(Math.log(Math.max(ratio,.5))/Math.LN2)));
+  var candidates=[];
+  stage.querySelectorAll("[data-map-node]").forEach(function(el){
+    var id=+el.getAttribute("data-map-node");
+    var x=+el.getAttribute("data-x"), y=+el.getAttribute("data-y");
+    var deg=+el.getAttribute("data-deg");
+    var isFocus=id===focus, isNb=!!nb[id];
+    var isMatch=!!(mapCurrent&&mapCurrent.q&&mapCurrent.matchIds[id]);
+    var rScr=+el.getAttribute("data-r")*zoomScale+(isFocus?1.5:0);
+    var body=el.querySelector("circle.body");
+    var hit=el.querySelector("circle.hit");
+    var halo=el.querySelector("circle.halo");
+    if(body) body.setAttribute("r",rScr/v.k);
+    if(hit) hit.setAttribute("r",Math.max(rScr+9,17)/v.k);
+    if(halo) halo.setAttribute("r",(rScr+6)/v.k);
+    var label=el.querySelector(".map-label");
+    var date=el.querySelector(".map-date");
+    if(label){
+      label.style.fontSize=((isFocus?12.5:11.5)/v.k)+"px";
+      label.setAttribute("y",(rScr+14)/v.k);
+      label.classList.toggle("strong",isFocus||isNb);
+      label.classList.remove("show");
+    }
+    if(date){
+      date.style.fontSize=(10/v.k)+"px";
+      date.setAttribute("y",-(rScr+7)/v.k);
+      date.classList.toggle("show",ratio>.75||isFocus||isNb);
+    }
+    var eligible=isFocus||isNb||isMatch||!!state.mapThread||deg>=degThreshold;
+    if(!eligible||!label) return;
+    var priority=(isFocus?1000:isNb?800:isMatch?650:0)
+      +deg*22+(+el.getAttribute("data-core")?16:0)
+      +(state.mapThread?300:0);
+    candidates.push({
+      label:label,date:date,priority:priority,
+      cx:x*v.k+v.tx, cy:y*v.k+v.ty+rScr+15,
+      w:Math.min(196,Math.max(40,+el.getAttribute("data-label-len")*9.4)),
+      showDate:!!date&&(ratio>.75||isFocus||isNb)
+    });
+  });
+  candidates.sort(function(a,b){return b.priority-a.priority;});
+  var stageW=stage.clientWidth, stageH=stage.clientHeight;
+  var placed=[];
+  candidates.forEach(function(c){
+    var box={x1:c.cx-c.w/2-3,x2:c.cx+c.w/2+3,y1:c.cy-11,y2:c.cy+11};
+    if(c.priority<1000&&(box.x1<2||box.x2>stageW-2||box.y1<56||box.y2>stageH-4)) return;
+    var clash=placed.some(function(p){
+      return box.x1<p.x2&&box.x2>p.x1&&box.y1<p.y2&&box.y2>p.y1;
+    });
+    if(clash) return;
+    placed.push(box);
+    c.label.classList.add("show");
+
+  });
 }
-function fitMapView(){
-  var stage=mapStageEl(); if(!stage) return;
+function computeFitView(){
+  var stage=mapStageEl(); if(!stage) return null;
   var data=graphVisibleData();
   var pos=graphLayout(data.base,data.edges,data.key);
   var pts=data.visible.map(function(n){return pos[n.id];}).filter(Boolean);
   var rect=stage.getBoundingClientRect();
-  if(!pts.length||!rect.width){state.mapView={k:1,tx:0,ty:0,fitK:1};state.mapViewKey=data.key;return;}
+  if(!pts.length||!rect.width) return {k:1,tx:0,ty:0,fitK:1,touched:false};
   var minX=Math.min.apply(null,pts.map(function(p){return p.x;}));
   var maxX=Math.max.apply(null,pts.map(function(p){return p.x;}));
   var minY=Math.min.apply(null,pts.map(function(p){return p.y;}));
   var maxY=Math.max.apply(null,pts.map(function(p){return p.y;}));
-  var pad=state.mapThread?95:58;
-  var k=Math.min(rect.width/Math.max(maxX-minX+pad*2,1),
-    rect.height/Math.max(maxY-minY+pad*2,1));
-  k=Math.max(.1,Math.min(k,1.15));
-  state.mapView={k:k,fitK:k,
+  var k=Math.min((rect.width-56)/Math.max(maxX-minX,1),
+    (rect.height-205)/Math.max(maxY-minY,1));
+  k=Math.max(.04,Math.min(k,1.6));
+  return {k:k,fitK:k,touched:false,
     tx:rect.width/2-(minX+maxX)/2*k,
-    ty:rect.height/2-(minY+maxY)/2*k};
-  state.mapViewKey=data.key;
-  applyMapView();
+    ty:rect.height/2+6-(minY+maxY)/2*k};
 }
-function zoomMapView(factor,cx,cy){
+function animateMapView(target,duration){
+  var stage=mapStageEl(); if(!stage||!state.mapView) return;
+  cancelMapMotion();
+  if(mapReducedMotion()||!duration){
+    state.mapView.k=target.k; state.mapView.tx=target.tx; state.mapView.ty=target.ty;
+    if(target.fitK) state.mapView.fitK=target.fitK;
+    if(target.touched!=null) state.mapView.touched=target.touched;
+    applyMapView(); return;
+  }
+  var from={k:state.mapView.k,tx:state.mapView.tx,ty:state.mapView.ty};
+  var start=null;
+  function frame(ts){
+    if(!start) start=ts;
+    var t=Math.min(1,(ts-start)/duration);
+    var e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+    state.mapView.k=Math.exp(Math.log(from.k)+(Math.log(target.k)-Math.log(from.k))*e);
+    state.mapView.tx=from.tx+(target.tx-from.tx)*e;
+    state.mapView.ty=from.ty+(target.ty-from.ty)*e;
+    applyMapView();
+    if(t<1) mapAnimId=requestAnimationFrame(frame);
+    else{
+      mapAnimId=0;
+      if(target.fitK) state.mapView.fitK=target.fitK;
+      if(target.touched!=null) state.mapView.touched=target.touched;
+      applyMapView();
+    }
+  }
+  mapAnimId=requestAnimationFrame(frame);
+}
+function fitMapView(animate){
+  var target=computeFitView(); if(!target) return;
+  var data=graphVisibleData();
+  if(!state.mapView||state.mapViewKey!==data.key||!animate){
+    state.mapView=target; state.mapViewKey=data.key; applyMapView();
+  }else{
+    animateMapView(target,380);
+  }
+}
+function clampMapK(k){
+  var v=state.mapView;
+  var min=(v.fitK||v.k)*.42;
+  var max=Math.min(4.5,Math.max((v.fitK||v.k)*9,2.6));
+  return Math.max(min,Math.min(k,max));
+}
+function zoomMapView(factor,cx,cy,animate){
   var stage=mapStageEl(); if(!stage||!state.mapView) return;
   var rect=stage.getBoundingClientRect();
   if(cx==null){cx=rect.width/2;cy=rect.height/2;}
   var v=state.mapView;
-  var next=Math.max(.1,Math.min(v.k*factor,2.6));
+  var next=clampMapK(v.k*factor);
   var ratio=next/v.k;
-  v.tx=cx-(cx-v.tx)*ratio;
-  v.ty=cy-(cy-v.ty)*ratio;
-  v.k=next;
-  applyMapView();
+  var target={k:next,tx:cx-(cx-v.tx)*ratio,ty:cy-(cy-v.ty)*ratio,touched:true};
+  if(animate) animateMapView(target,300);
+  else{
+    cancelMapMotion();
+    v.k=target.k; v.tx=target.tx; v.ty=target.ty; v.touched=true;
+    applyMapView();
+  }
 }
 function centerMapNode(id){
   var stage=mapStageEl(); if(!stage) return;
   var data=graphVisibleData();
   var pos=graphLayout(data.base,data.edges,data.key)[id];
   if(!pos) return;
-  if(!state.mapView||state.mapViewKey!==data.key) fitMapView();
+  if(!state.mapView||state.mapViewKey!==data.key) fitMapView(false);
   var rect=stage.getBoundingClientRect();
   var v=state.mapView;
-  v.k=Math.max(v.k,Math.min((v.fitK||v.k)*1.7,1.1));
-  v.tx=rect.width/2-pos.x*v.k;
-  v.ty=rect.height/2-pos.y*v.k;
-  applyMapView();
+  var k=clampMapK(Math.max(v.k,(v.fitK||v.k)*2.3));
+  animateMapView({k:k,tx:rect.width/2-pos.x*k,ty:rect.height/2-pos.y*k,touched:true},440);
 }
 function ensureMapNodeVisible(id){
   var node=newsMap[id]; if(!node) return;
@@ -1726,13 +1970,16 @@ function ensureMapNodeVisible(id){
 function selectMapNode(id,center,scrollToStage){
   ensureMapNodeVisible(id);
   state.mapSelected=id;
+  state.mapToolsOpen=false;
   render(true);
   if(center||scrollToStage){
     requestAnimationFrame(function(){
       if(center) centerMapNode(id);
       if(scrollToStage){
         var stage=mapStageEl();
-        if(stage) stage.scrollIntoView({block:"start",behavior:"smooth"});
+        if(stage) window.scrollTo({
+          top:stage.getBoundingClientRect().top+window.scrollY-60,
+          behavior:"smooth"});
       }
     });
   }
@@ -1743,22 +1990,55 @@ function openDeepFromMap(id){
   state.deepId=id; state.detailId=null; state.sheet=null;
   render();
 }
+function nearestMapNode(clientX,clientY){
+  var stage=mapStageEl();
+  if(!stage||!state.mapView||!mapCurrent) return null;
+  var rect=stage.getBoundingClientRect();
+  var cx=clientX-rect.left, cy=clientY-rect.top;
+  var v=state.mapView, best=null, bestD=30;
+  mapCurrent.data.visible.forEach(function(n){
+    var p=mapCurrent.pos[n.id]; if(!p) return;
+    var dx=p.x*v.k+v.tx-cx, dy=p.y*v.k+v.ty-cy;
+    var d=Math.sqrt(dx*dx+dy*dy);
+    if(d<bestD){bestD=d;best=n.id;}
+  });
+  return best;
+}
 function mountMap(){
   var stage=mapStageEl();
   if(!stage||state.tab!=="map"||state.deepId!=null||state.detailId!=null||state.showPapers) return;
+  cancelMapMotion();
+  mapHoverId=null;
   var data=graphVisibleData();
-  if(!state.mapView||state.mapViewKey!==data.key) fitMapView();
+  if(!state.mapView||state.mapViewKey!==data.key) fitMapView(false);
   else applyMapView();
   var pointers={}, downPos=null, moved=0, pinch=null;
+  var lastMove=null, velocity={x:0,y:0};
+  function isOverlay(e){
+    return e.target.closest&&e.target.closest(".map-overlay,button,select,input,a,label");
+  }
   stage.addEventListener("pointerdown",function(e){
-    if(e.target.closest(".map-zoom")) return;
+    if(isOverlay(e)) return;
+    cancelMapMotion();
     pointers[e.pointerId]={x:e.clientX,y:e.clientY};
-    if(Object.keys(pointers).length===1){downPos={x:e.clientX,y:e.clientY};moved=0;}
+    if(Object.keys(pointers).length===1){
+      downPos={x:e.clientX,y:e.clientY}; moved=0;
+      lastMove={x:e.clientX,y:e.clientY,t:performance.now()};
+      velocity={x:0,y:0};
+    }
     pinch=null;
     try{stage.setPointerCapture(e.pointerId);}catch(err){}
   });
   stage.addEventListener("pointermove",function(e){
-    if(!pointers[e.pointerId]||!state.mapView) return;
+    if(!pointers[e.pointerId]){
+      if(e.pointerType==="mouse"&&!e.buttons&&state.mapSelected==null){
+        var nodeEl=e.target.closest&&e.target.closest("[data-map-node]");
+        var hover=nodeEl?+nodeEl.getAttribute("data-map-node"):null;
+        if(hover!==mapHoverId){mapHoverId=hover;applyMapView();}
+      }
+      return;
+    }
+    if(!state.mapView) return;
     var prev=pointers[e.pointerId];
     pointers[e.pointerId]={x:e.clientX,y:e.clientY};
     var ids=Object.keys(pointers);
@@ -1767,7 +2047,15 @@ function mountMap(){
       if(downPos) moved=Math.max(moved,
         Math.sqrt(Math.pow(e.clientX-downPos.x,2)+Math.pow(e.clientY-downPos.y,2)));
       if(moved>3){
-        state.mapView.tx+=dx; state.mapView.ty+=dy; applyMapView();
+        state.mapView.tx+=dx; state.mapView.ty+=dy;
+        state.mapView.touched=true;
+        var now=performance.now();
+        if(lastMove&&now>lastMove.t){
+          velocity={x:(e.clientX-lastMove.x)/(now-lastMove.t),
+            y:(e.clientY-lastMove.y)/(now-lastMove.t)};
+        }
+        lastMove={x:e.clientX,y:e.clientY,t:now};
+        applyMapView();
       }
     }else if(ids.length===2){
       var rect=stage.getBoundingClientRect();
@@ -1775,33 +2063,58 @@ function mountMap(){
       var dist=Math.sqrt(Math.pow(a.x-b.x,2)+Math.pow(a.y-b.y,2))||1;
       var mid={x:(a.x+b.x)/2-rect.left,y:(a.y+b.y)/2-rect.top};
       if(pinch){
-        zoomMapView(dist/pinch.dist,mid.x,mid.y);
+        zoomMapView(dist/pinch.dist,mid.x,mid.y,false);
         state.mapView.tx+=mid.x-pinch.mid.x;
         state.mapView.ty+=mid.y-pinch.mid.y;
         applyMapView();
       }
       pinch={dist:dist,mid:mid};
-      moved=99;
+      moved=99; velocity={x:0,y:0};
     }
   });
   function endPointer(e){
+    var wasSingle=Object.keys(pointers).length===1&&pointers[e.pointerId];
     delete pointers[e.pointerId];
     if(Object.keys(pointers).length<2) pinch=null;
     if(moved>6) mapSuppressClickUntil=Date.now()+350;
+    if(wasSingle&&moved>6&&!mapReducedMotion()
+      &&Math.sqrt(velocity.x*velocity.x+velocity.y*velocity.y)>.12){
+      var vx=velocity.x*16, vy=velocity.y*16;
+      (function glide(){
+        vx*=.92; vy*=.92;
+        if(Math.abs(vx)<.25&&Math.abs(vy)<.25){mapInertiaId=0;return;}
+        if(!state.mapView||!mapStageEl()){mapInertiaId=0;return;}
+        state.mapView.tx+=vx; state.mapView.ty+=vy;
+        applyMapView();
+        mapInertiaId=requestAnimationFrame(glide);
+      })();
+    }
   }
   stage.addEventListener("pointerup",endPointer);
   stage.addEventListener("pointercancel",endPointer);
+  stage.addEventListener("pointerleave",function(){
+    if(mapHoverId!=null){mapHoverId=null;applyMapView();}
+  });
   stage.addEventListener("wheel",function(e){
     if(!e.ctrlKey&&!e.metaKey) return;
     e.preventDefault();
     var rect=stage.getBoundingClientRect();
-    zoomMapView(e.deltaY<0?1.14:1/1.14,e.clientX-rect.left,e.clientY-rect.top);
+    zoomMapView(e.deltaY<0?1.14:1/1.14,e.clientX-rect.left,e.clientY-rect.top,false);
   },{passive:false});
+  stage.addEventListener("dblclick",function(e){
+    if(isOverlay(e)) return;
+    e.preventDefault();
+    var rect=stage.getBoundingClientRect();
+    zoomMapView(e.shiftKey?1/1.7:1.7,e.clientX-rect.left,e.clientY-rect.top,true);
+  });
   stage.addEventListener("click",function(e){
-    var nodeEl=e.target.closest("[data-map-node]");
-    if(!nodeEl) return;
+    if(isOverlay(e)) return;
     if(Date.now()<mapSuppressClickUntil) return;
-    var id=+nodeEl.getAttribute("data-map-node");
+    var id=nearestMapNode(e.clientX,e.clientY);
+    if(id==null){
+      if(state.mapSelected!=null){state.mapSelected=null;render(true);}
+      return;
+    }
     if(state.mapSelected===id) openDeepFromMap(id);
     else{state.mapSelected=id;render(true);}
   });
@@ -1814,6 +2127,22 @@ function mountMap(){
     else{state.mapSelected=id;render(true);}
   });
 }
+var mapResizeTimer=null;
+window.addEventListener("resize",function(){
+  if(mapResizeTimer) clearTimeout(mapResizeTimer);
+  mapResizeTimer=setTimeout(function(){
+    var stage=mapStageEl();
+    if(!stage||state.tab!=="map"||state.deepId!=null||state.showPapers) return;
+    var data=graphVisibleData();
+    if(!state.mapView||state.mapViewKey!==data.key||!state.mapView.touched){
+      fitMapView(false);
+    }else{
+      var fit=computeFitView();
+      if(fit) state.mapView.fitK=fit.fitK;
+      applyMapView();
+    }
+  },180);
+});
 
 /* ── 개념 사전 ── */
 var CATS=["전체","메모리","파운드리","공정","패키징","장비/소재","기초재료","시장"];
@@ -2256,20 +2585,25 @@ document.addEventListener("click",function(e){
   else if(act==="map-range"){state.mapRange=id;state.mapThread="";state.mapQ="";state.mapView=null;
     if(state.mapSelected!=null&&!graphVisibleData().baseIds[state.mapSelected])state.mapSelected=null;
     render(true);}
-  else if(act==="map-thread"){state.mapThread=id;state.mapQ="";state.mapView=null;
+  else if(act==="map-thread"){state.mapThread=id;state.mapQ="";state.mapView=null;state.mapToolsOpen=false;
     if(state.mapSelected!=null&&!graphVisibleData().baseIds[state.mapSelected])state.mapSelected=null;
     render(true);
     requestAnimationFrame(function(){var st=mapStageEl();
-      if(st)st.scrollIntoView({block:"start",behavior:"smooth"});});}
+      if(st)window.scrollTo({
+        top:st.getBoundingClientRect().top+window.scrollY-60,
+        behavior:"smooth"});});}
   else if(act==="map-cat"){
     var hi=state.mapHiddenCats.indexOf(id);
     if(hi>=0)state.mapHiddenCats.splice(hi,1);else state.mapHiddenCats.push(id);
     if(state.mapSelected!=null&&newsMap[state.mapSelected]
       &&state.mapHiddenCats.indexOf(newsMap[state.mapSelected].category)>=0)state.mapSelected=null;
     render(true);}
-  else if(act==="map-zoom-in"){zoomMapView(1.35);}
-  else if(act==="map-zoom-out"){zoomMapView(1/1.35);}
-  else if(act==="map-fit"){fitMapView();}
+  else if(act==="map-tools"){state.mapToolsOpen=!state.mapToolsOpen;render(true);
+    if(state.mapToolsOpen)requestAnimationFrame(function(){
+      var q=document.getElementById("map-q"); if(q)q.focus({preventScroll:true});});}
+  else if(act==="map-zoom-in"){zoomMapView(1.5,null,null,true);}
+  else if(act==="map-zoom-out"){zoomMapView(1/1.5,null,null,true);}
+  else if(act==="map-fit"){fitMapView(true);}
   else if(act==="map-clear-selection"){state.mapSelected=null;render(true);}
   else if(act==="map-open-selected"){if(state.mapSelected!=null)openDeepFromMap(state.mapSelected);}
   else if(act==="map-select-node"){selectMapNode(+id,true,true);}
@@ -2342,7 +2676,7 @@ document.addEventListener("input",function(e){
 });
 document.addEventListener("change",function(e){
   if(e.target.id==="map-thread-select"){
-    state.mapThread=e.target.value;state.mapQ="";state.mapView=null;
+    state.mapThread=e.target.value;state.mapQ="";state.mapView=null;state.mapToolsOpen=false;
     if(state.mapSelected!=null&&!graphVisibleData().baseIds[state.mapSelected])state.mapSelected=null;
     render(true);
   }
