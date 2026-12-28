@@ -2883,8 +2883,7 @@ function articleCtx(){
   var parts=[];
   a.querySelectorAll(".intro,.points li,.meaning p,.comment p").forEach(function(el){parts.push(el.textContent.trim());});
   var src=a.querySelector(".source-link");
-  return {title:h?h.textContent.trim():"",date:meta?meta.textContent.trim():"",source:"",url:src?src.href:location.href.split("#")[0],context:parts.join("
-").slice(0,8000)};
+  return {title:h?h.textContent.trim():"",date:meta?meta.textContent.trim():"",source:"",url:src?src.href:location.href.split("#")[0],context:parts.join("\n").slice(0,8000)};
 }
 function renderCtx(){
   var c=articleCtx();
