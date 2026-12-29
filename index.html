@@ -2892,6 +2892,16 @@ css.textContent=
 ".askBubble.me{align-self:flex-end;background:#0E4F4A;color:#fff;border-bottom-right-radius:4px}"+
 ".askBubble.muse{align-self:flex-start;background:#fff;border:1px solid #E8E2D6;border-bottom-left-radius:4px}"+
 ".askBubble.wait{color:#6B7280;font-size:13px}"+
+".askProg{align-self:flex-start;display:flex;align-items:center;gap:6px;font-size:12px;color:#6B7280;padding:2px 4px;flex-wrap:wrap}"+
+".askProg .step{display:inline-flex;align-items:center;gap:4px}"+
+".askProg .dot{width:8px;height:8px;border-radius:50%;background:#E8E2D6;display:inline-block}"+
+".askProg .step.on{color:#0E4F4A;font-weight:700}"+
+".askProg .step.on .dot{background:#0E4F4A}"+
+".askProg .step.now .dot{animation:askPulse 1s infinite}"+
+"@keyframes askPulse{0%,100%{opacity:1}50%{opacity:.35}}"+
+".askProg .bar{width:18px;height:2px;background:#E8E2D6;border-radius:2px}"+
+".askProg .bar.on{background:#0E4F4A}"+
+".askProg .elapsed{color:#9CA3AF}"+
 "#askEmpty{color:#6B7280;font-size:14px;text-align:center;margin:auto 0;line-height:1.6}"+
 "#askQ{width:100%;box-sizing:border-box;border:1px solid #E8E2D6;border-radius:16px;padding:12px;font-size:16px;font-family:inherit;min-height:64px;max-height:140px;resize:vertical;background:#fff}"+
 "#askSend{width:100%;margin-top:8px;background:#111;color:#fff;border:0;border-radius:999px;padding:14px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit}"+
@@ -2963,6 +2973,22 @@ function renderConvSel(){
     return '<option value="'+c.id+'"'+(c.id===activeId?" selected":"")+">"+esc(label.slice(0,60))+"</option>";
   }).join("");
 }
+function elapsedText(it){
+  if(!it.ts)return "";
+  var end=it.answeredTs||Date.now(),s=Math.max(0,Math.round((end-it.ts)/1000));
+  if(s<60)return s+"초";
+  return Math.floor(s/60)+"분 "+(s%60)+"초";
+}
+/* 실제 큐 상태만 표시: 1=접수됨(pending) 2=답 준비 중(claimed) 3=답변 완료(answered) */
+function progHtml(it,stage){
+  var labels=["접수됨","답 준비 중","답변 완료"],h='<div class="askProg">';
+  for(var i=1;i<=3;i++){
+    if(i>1)h+='<span class="bar'+(stage>=i?" on":"")+'"></span>';
+    h+='<span class="step'+(stage>=i?" on":"")+(stage===i&&stage<3?" now":"")+'"><span class="dot"></span>'+labels[i-1]+"</span>";
+  }
+  if(it.ts)h+='<span class="elapsed" data-elapsed="'+it.ts+'" data-answered="'+(it.answeredTs||"")+'">'+elapsedText(it)+(stage<3?" 경과":" 걸림")+"</span>";
+  return h+"</div>";
+}
 function renderChat(scrollBottom){
   var el=document.getElementById("askChat"),c=activeConv();
   if(!c.turns.length){
@@ -2972,10 +2998,13 @@ function renderChat(scrollBottom){
   var nearBottom=el.scrollHeight-el.scrollTop-el.clientHeight<120;
   el.innerHTML=c.turns.map(function(it){
     var h='<div class="askBubble me">'+esc(it.q)+"</div>";
-    if(it.answer)h+='<div class="askBubble muse">'+esc(it.answer)+"</div>";
+    if(it.answer){
+      h+='<div class="askBubble muse">'+esc(it.answer)+"</div>";
+      h+=progHtml(it,3);
+    }
     else if(it.status==="expired")h+='<div class="askBubble muse wait">답변 기한이 지났어요. 다시 물어봐주세요.</div>';
     else if(it.status==="failed")h+='<div class="askBubble muse wait">답변에 실패했어요. 다시 물어봐주세요.</div>';
-    else h+='<div class="askBubble muse wait">반도체 뉴스용 Muse가 답을 준비 중이에요…</div>';
+    else h+=progHtml(it,it.status==="claimed"?2:1);
     return h;
   }).join("");
   if(scrollBottom||nearBottom)el.scrollTop=el.scrollHeight;
@@ -2989,12 +3018,22 @@ function poll(){
   pend.forEach(function(it){
     fetch(API+"/api/ask/"+it.id+"?token="+encodeURIComponent(it.token)).then(function(r){return r.json();}).then(function(d){
       if(d.status&&(d.status!==it.status||d.answer!==it.answer)){
-        it.status=d.status;it.answer=d.answer||null;saveConvs(list);renderChat(false);
+        it.status=d.status;it.answer=d.answer||null;
+        if(d.status==="answered"&&!it.answeredTs)it.answeredTs=Date.now();
+        saveConvs(list);renderChat(false);
       }
     }).catch(function(){});
   });
 }
-function startPoll(){poll();if(!polling)polling=setInterval(poll,15000);}
+function startPoll(){poll();if(!polling)polling=setInterval(poll,5000);}
+/* 경과 시간만 1초마다 갱신 (상태 자체는 폴링 결과로만 바뀐다) */
+setInterval(function(){
+  document.querySelectorAll("[data-elapsed]").forEach(function(el){
+    if(el.getAttribute("data-answered"))return;
+    var ts=+el.getAttribute("data-elapsed");if(!ts)return;
+    el.textContent=elapsedText({ts:ts})+" 경과";
+  });
+},1000);
 fab.addEventListener("click",function(){
   renderCtx();renderAll(true);wrap.classList.add("open");startPoll();
 });
