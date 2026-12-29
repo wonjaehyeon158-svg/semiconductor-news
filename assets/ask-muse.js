@@ -30,27 +30,44 @@ css.textContent=
 ".askItem .q{font-weight:700;color:#0E4F4A}"+
 ".askItem .st{color:#6B7280;font-size:12px;margin-top:6px}"+
 "#askClose{position:absolute;top:14px;right:16px;background:none;border:0;font-size:22px;cursor:pointer;color:#6B7280}"+
+"#askInviteWarn{display:none;background:#FFF7D6;border:1px solid #E8C96A;border-radius:16px;padding:12px;font-size:14px;margin-bottom:12px;line-height:1.5}"+
+"#askInviteWarn b{color:#7A5A00}"+
+"#askDrag{display:none}"+
 /* PC 2단 구조(2026-12-29 사용자 지시): 1024px 이상에서는 왼쪽 뉴스, 오른쪽 고정 Muse 패널. 모바일은 우하단 버튼+바텀시트 유지 */
 "@media(min-width:1024px){"+
-"body{padding-right:400px}"+
+"body{padding-right:var(--askW,400px)}"+
 "main{max-width:760px}"+
 ".topbar-in,.tabbar-in{max-width:760px}"+
-".tabbar{right:400px}"+
+".tabbar{right:var(--askW,400px)}"+
 "#askFab{display:none!important}"+
-"#askWrap{display:block;left:auto;width:400px;background:transparent}"+
-"#askSheet{left:auto;right:0;top:0;bottom:0;width:400px;max-width:400px;max-height:none;height:100dvh;margin:0;border-radius:0;border-left:1px solid #E8E2D6;padding:24px 20px 40px;box-shadow:-8px 0 24px rgba(26,26,26,.06)}"+
+"#askWrap{display:block;left:auto;width:var(--askW,400px);background:transparent}"+
+"#askSheet{left:auto;right:0;top:0;bottom:0;width:var(--askW,400px);max-width:var(--askW,400px);max-height:none;height:100dvh;margin:0;border-radius:0;border-left:1px solid #E8E2D6;padding:24px 20px 40px;box-shadow:-8px 0 24px rgba(26,26,26,.06)}"+
 "#askClose{display:none}"+
 "#askQ{min-height:120px}"+
+"#askDrag{display:block;position:fixed;top:0;bottom:0;right:calc(var(--askW,400px) - 4px);width:9px;cursor:col-resize;z-index:9002;touch-action:none}"+
+"#askDrag:hover,#askDrag.dragging{background:rgba(14,79,74,.25)}"+
 "}";
 document.head.appendChild(css);
 var fab=document.createElement("button");fab.id="askFab";fab.type="button";fab.textContent="반도체 뉴스용 Muse에게 질문";
 var wrap=document.createElement("div");wrap.id="askWrap";
 wrap.innerHTML='<div id="askSheet" role="dialog" aria-label="반도체 뉴스용 Muse에게 질문"><button id="askClose" type="button" aria-label="닫기">×</button>'+
 '<h2>반도체 뉴스용 Muse에게 질문</h2><p class="sub">초대받은 분만 질문할 수 있어요. 답은 반도체 뉴스용 Muse가 직접 써서 이 화면에 올려요. 조금 걸릴 수 있어요.</p>'+
-'<div id="askCtx"></div>'+
-'<textarea id="askQ" maxlength="1000" placeholder="이 기사에서 궁금한 점을 적어주세요 (최대 1000자)"></textarea>'+
+'<div id="askInviteWarn"></div><div id="askCtx"></div>'+
+'<textarea id="askQ" maxlength="1000" placeholder="이 기사에서 궁금한 점을 적어주세요 (최대 1000자, Enter 전송·Shift+Enter 줄바꿈)"></textarea>'+
 '<button id="askSend" type="button">질문 보내기</button><div id="askMsg"></div><div id="askMine"></div></div>';
 document.body.appendChild(fab);document.body.appendChild(wrap);
+var drag=document.createElement("div");drag.id="askDrag";drag.title="드래그해서 패널 너비 조절";document.body.appendChild(drag);
+function clampW(w){return Math.max(300,Math.min(720,Math.min(w,Math.floor(window.innerWidth*0.6))));}
+function applyW(w){document.documentElement.style.setProperty("--askW",clampW(w)+"px");}
+applyW(lsGet("semiAskWidth",400)||400);
+drag.addEventListener("pointerdown",function(e){
+  if(window.innerWidth<1024)return;
+  e.preventDefault();drag.classList.add("dragging");drag.setPointerCapture(e.pointerId);
+  function mv(ev){applyW(window.innerWidth-ev.clientX);}
+  function up(ev){drag.classList.remove("dragging");lsSet("semiAskWidth",clampW(window.innerWidth-ev.clientX));
+    drag.removeEventListener("pointermove",mv);drag.removeEventListener("pointerup",up);}
+  drag.addEventListener("pointermove",mv);drag.addEventListener("pointerup",up);
+});
 function articleCtx(){
   var a=document.querySelector(".article");
   if(!a) return {title:document.title,date:"",source:"",url:location.href.split("#")[0],context:""};
@@ -63,6 +80,12 @@ function articleCtx(){
 function renderCtx(){
   var c=articleCtx();
   document.getElementById("askCtx").innerHTML=c.context?("<b>지금 읽는 기사</b><br>"+c.title.replace(/</g,"&lt;")):"<b>반도체 뉴스</b><br>기사를 열고 질문하면 그 기사 맥락이 함께 전달돼요.";
+}
+function renderInviteWarn(){
+  var el=document.getElementById("askInviteWarn");
+  if(invite()){el.style.display="none";el.innerHTML="";return;}
+  el.style.display="block";
+  el.innerHTML="<b>이 기기에는 초대가 없어서 질문이 안 보내져요.</b><br>초대 링크를 <b>이 브라우저</b>에서 한 번 열어주세요. 폰에서 열었어도 PC 브라우저에서는 따로 열어야 해요. 한 번 열면 이후에는 그냥 쓸 수 있어요.";
 }
 function mine(){return lsGet(LS_MINE,[]);}
 function renderMine(){
@@ -88,15 +111,13 @@ function poll(){
 function startPoll(){poll();if(!polling)polling=setInterval(poll,15000);}
 fab.addEventListener("click",function(){
   renderCtx();renderMine();wrap.classList.add("open");startPoll();
-  var msg=document.getElementById("askMsg");
-  if(!invite()) msg.textContent="초대 링크로 들어온 기기에서만 질문할 수 있어요. 초대 링크를 한 번 열어주세요.";
-  else if(!msg.textContent) msg.textContent="";
+  renderInviteWarn();
 });
 document.getElementById("askClose").addEventListener("click",function(){wrap.classList.remove("open");});
 wrap.addEventListener("click",function(e){if(e.target===wrap)wrap.classList.remove("open");});
 document.getElementById("askSend").addEventListener("click",function(){
   var btn=this,msg=document.getElementById("askMsg"),q=document.getElementById("askQ").value.trim();
-  if(!invite()){msg.textContent="초대 링크로 들어온 기기에서만 질문할 수 있어요.";return;}
+  if(!invite()){renderInviteWarn();msg.textContent="초대가 없어서 안 보내졌어요. 위 안내대로 초대 링크를 이 브라우저에서 한 번 열어주세요.";document.getElementById("askInviteWarn").scrollIntoView({behavior:"smooth",block:"center"});return;}
   if(!q){msg.textContent="질문을 적어주세요.";return;}
   btn.disabled=true;msg.textContent="보내는 중…";
   var clientKey=(crypto.randomUUID?crypto.randomUUID():"c"+Date.now()+Math.random());
@@ -117,6 +138,11 @@ document.getElementById("askSend").addEventListener("click",function(){
     renderMine();startPoll();
   }).catch(function(){btn.disabled=false;msg.textContent="전송에 실패했어요. 연결을 확인해주세요.";});
 });
+document.getElementById("askQ").addEventListener("keydown",function(e){
+  if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){
+    e.preventDefault();document.getElementById("askSend").click();
+  }
+});
 /* PC 오른쪽 고정 패널은 클릭 없이 바로 보이므로 처음부터 기사 맥락·내 질문·초대 안내를 채우고,
    왼쪽에서 다른 기사를 열면 맥락 표시를 따라 바꾼다. 모바일(숨은 시트)에서도 미리 채워둘 뿐 동작은 같다. */
 var lastCtxKey=null;
@@ -125,7 +151,7 @@ function refreshCtx(){
   if(key!==lastCtxKey){lastCtxKey=key;renderCtx();}
 }
 renderMine();refreshCtx();startPoll();
-if(!invite()) document.getElementById("askMsg").textContent="초대 링크로 들어온 기기에서만 질문할 수 있어요. 초대 링크를 한 번 열어주세요.";
+renderInviteWarn();
 setInterval(refreshCtx,1000);
 })();
 /* ask-muse:end */
