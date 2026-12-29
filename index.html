@@ -2866,7 +2866,19 @@ css.textContent=
 ".askItem{background:#fff;border:1px solid #E8E2D6;border-radius:16px;padding:12px;margin-top:10px;font-size:14px;white-space:pre-wrap;word-break:break-word}"+
 ".askItem .q{font-weight:700;color:#0E4F4A}"+
 ".askItem .st{color:#6B7280;font-size:12px;margin-top:6px}"+
-"#askClose{position:absolute;top:14px;right:16px;background:none;border:0;font-size:22px;cursor:pointer;color:#6B7280}";
+"#askClose{position:absolute;top:14px;right:16px;background:none;border:0;font-size:22px;cursor:pointer;color:#6B7280}"+
+/* PC 2단 구조(2026-12-29 사용자 지시): 1024px 이상에서는 왼쪽 뉴스, 오른쪽 고정 Muse 패널. 모바일은 우하단 버튼+바텀시트 유지 */
+"@media(min-width:1024px){"+
+"body{padding-right:400px}"+
+"main{max-width:760px}"+
+".topbar-in,.tabbar-in{max-width:760px}"+
+".tabbar{right:400px}"+
+"#askFab{display:none!important}"+
+"#askWrap{display:block;left:auto;width:400px;background:transparent}"+
+"#askSheet{left:auto;right:0;top:0;bottom:0;width:400px;max-width:400px;max-height:none;height:100dvh;margin:0;border-radius:0;border-left:1px solid #E8E2D6;padding:24px 20px 40px;box-shadow:-8px 0 24px rgba(26,26,26,.06)}"+
+"#askClose{display:none}"+
+"#askQ{min-height:120px}"+
+"}";
 document.head.appendChild(css);
 var fab=document.createElement("button");fab.id="askFab";fab.type="button";fab.textContent="반도체 뉴스용 Muse에게 질문";
 var wrap=document.createElement("div");wrap.id="askWrap";
@@ -2942,6 +2954,16 @@ document.getElementById("askSend").addEventListener("click",function(){
     renderMine();startPoll();
   }).catch(function(){btn.disabled=false;msg.textContent="전송에 실패했어요. 연결을 확인해주세요.";});
 });
+/* PC 오른쪽 고정 패널은 클릭 없이 바로 보이므로 처음부터 기사 맥락·내 질문·초대 안내를 채우고,
+   왼쪽에서 다른 기사를 열면 맥락 표시를 따라 바꾼다. 모바일(숨은 시트)에서도 미리 채워둘 뿐 동작은 같다. */
+var lastCtxKey=null;
+function refreshCtx(){
+  var c=articleCtx(),key=c.title+"|"+(c.context?"1":"0");
+  if(key!==lastCtxKey){lastCtxKey=key;renderCtx();}
+}
+renderMine();refreshCtx();startPoll();
+if(!invite()) document.getElementById("askMsg").textContent="초대 링크로 들어온 기기에서만 질문할 수 있어요. 초대 링크를 한 번 열어주세요.";
+setInterval(refreshCtx,1000);
 })();
 /* ask-muse:end */
 </script>
